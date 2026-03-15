@@ -1,0 +1,3711 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Protocolo CCR pT1 — Informe + Decisión</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      /* ===== THEME VARIABLES ===== */
+      :root,
+      [data-theme="light"] {
+        --bg: #eef2f7;
+        --surface: #ffffff;
+        --surface-alt: #f5f8fc;
+        --border: #d8dce2;
+        --border-light: #e6e9ee;
+        --text: #1e2b3a;
+        --text-secondary: #4a5568;
+        --text-muted: #8494a7;
+        --primary: #0f4c81;
+        --primary-light: #1d6fb3;
+        --primary-bg: #eaf4ff;
+        --accent: #d63031;
+        --accent-light: #fce4e4;
+        --success: #27ae60;
+        --success-bg: #e8f8f0;
+        --warning: #e67e22;
+        --warning-bg: #fdf2e6;
+        --danger: #c0392b;
+        --danger-bg: #fdedec;
+        --info: #2980b9;
+        --info-bg: #ebf5fb;
+        --shadow-sm: 0 5px 18px rgba(16, 45, 84, 0.08);
+        --shadow-md: 0 16px 34px rgba(16, 45, 84, 0.15);
+        --radius: 8px;
+        --radius-lg: 14px;
+        --input-bg: #ffffff;
+        --bg-glow-1: rgba(15, 76, 129, 0.12);
+        --bg-glow-2: rgba(39, 174, 96, 0.08);
+      }
+      [data-theme="dark"] {
+        --bg: #0f1723;
+        --surface: #1a2332;
+        --surface-alt: #243044;
+        --border: #2d3b4e;
+        --border-light: #2d3b4e;
+        --text: #e8ecf1;
+        --text-secondary: #94a3b8;
+        --text-muted: #607080;
+        --primary: #5ba3e6;
+        --primary-light: #7db8f0;
+        --primary-bg: #1a3050;
+        --accent: #f87171;
+        --accent-light: #3d1515;
+        --success: #34d399;
+        --success-bg: #0a2e20;
+        --warning: #fbbf24;
+        --warning-bg: #352a05;
+        --danger: #f87171;
+        --danger-bg: #350a0a;
+        --info: #5ba3e6;
+        --info-bg: #1a3050;
+        --shadow-sm: 0 5px 18px rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 16px 34px rgba(0, 0, 0, 0.45);
+        --input-bg: #243044;
+        --bg-glow-1: rgba(91, 163, 230, 0.14);
+        --bg-glow-2: rgba(52, 211, 153, 0.08);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          "Manrope",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background:
+          radial-gradient(circle at 8% -4%, var(--bg-glow-1), transparent 35%),
+          radial-gradient(circle at 92% 0%, var(--bg-glow-2), transparent 32%),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        font-size: 15px;
+        transition:
+          background 0.3s,
+          color 0.3s;
+        -webkit-font-smoothing: antialiased;
+      }
+      .app {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 24px;
+        padding-bottom: 90px;
+      }
+
+      /* ===== HEADER ===== */
+      .hdr {
+        background: linear-gradient(135deg, #1a5276, #1e3a5f, #2c3e50);
+        color: #fff;
+        padding: 24px 30px;
+        border-radius: var(--radius-lg);
+        margin-bottom: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        flex-wrap: wrap;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+      }
+      .hdr::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(110deg, rgba(255, 255, 255, 0.12), transparent 35%),
+          repeating-linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.04),
+            rgba(255, 255, 255, 0.04) 10px,
+            transparent 10px,
+            transparent 20px
+          );
+        pointer-events: none;
+      }
+      [data-theme="dark"] .hdr {
+        background: linear-gradient(135deg, #1a2e45, #1a2332);
+        border: 1px solid var(--border);
+      }
+      .hdr > * {
+        position: relative;
+        z-index: 1;
+      }
+      .hdr h1 {
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -0.6px;
+        line-height: 1.3;
+      }
+      .hdr .sub {
+        font-size: 13px;
+        opacity: 0.7;
+        margin-top: 3px;
+      }
+      .hdr-badges {
+        display: flex;
+        gap: 6px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .hdr-badge {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 500;
+      }
+      .hdr-right {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .theme-btn {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        padding: 7px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        font-family: inherit;
+        transition: background 0.2s;
+      }
+      .theme-btn:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .workflow-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .workflow-item {
+        background: var(--surface);
+        border: 1px solid var(--border-light);
+        border-radius: 10px;
+        box-shadow: var(--shadow-sm);
+        padding: 12px 14px;
+      }
+      .workflow-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+      .workflow-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.35px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+      }
+      .workflow-value {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .progress-track {
+        height: 7px;
+        border-radius: 999px;
+        background: var(--surface-alt);
+        overflow: hidden;
+      }
+      .progress-fill {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #1d6fb3, #27ae60);
+        transition: width 0.35s ease;
+      }
+
+      /* ===== NAV ===== */
+      .nav {
+        display: flex;
+        gap: 4px;
+        background: var(--surface);
+        padding: 4px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 18px;
+        overflow-x: auto;
+        position: sticky;
+        top: 10px;
+        z-index: 20;
+        backdrop-filter: blur(8px);
+      }
+      .nav-t {
+        flex: 1;
+        padding: 10px 12px;
+        border: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        cursor: pointer;
+        border-radius: var(--radius);
+        transition: all 0.2s;
+        white-space: nowrap;
+        text-align: center;
+      }
+      .nav-t:hover {
+        background: var(--surface-alt);
+      }
+      .nav-t.on {
+        background: linear-gradient(135deg, var(--primary), #2c6fa5);
+        color: #fff;
+        font-weight: 600;
+        box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.18);
+      }
+
+      /* ===== PANELS ===== */
+      .pnl {
+        display: none;
+      }
+      .pnl.on {
+        display: block;
+      }
+
+      /* ===== CARD ===== */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        padding: 22px 26px;
+        margin-bottom: 16px;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .card:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--border);
+      }
+      .card-t {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .card-t .ic {
+        font-size: 18px;
+      }
+      .card-t-right {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* ===== FORM ===== */
+      .fg {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 16px;
+      }
+      .fi {
+        position: relative;
+      }
+      .fi label {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 5px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.2px;
+      }
+      /* Badges */
+      .badge {
+        display: inline-block;
+        font-size: 9.5px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 3px;
+        vertical-align: middle;
+        flex-shrink: 0;
+      }
+      .b-ob {
+        background: var(--accent-light);
+        color: var(--accent);
+      }
+      .b-op {
+        background: #ede7f6;
+        color: #6a1b9a;
+      }
+      [data-theme="dark"] .b-op {
+        background: #2d1b4e;
+        color: #ce93d8;
+      }
+      .b-re {
+        background: var(--info-bg);
+        color: var(--info);
+      }
+      .b-co {
+        background: var(--warning-bg);
+        color: var(--warning);
+      }
+
+      /* OR tag */
+      .or-tag {
+        display: block;
+        font-size: 11px;
+        font-family: "JetBrains Mono", monospace;
+        color: var(--warning);
+        font-weight: 500;
+        margin: 2px 0 4px;
+        text-transform: none;
+        letter-spacing: 0;
+        line-height: 1.4;
+      }
+
+      /* Inputs */
+      .fi select,
+      .fi input[type="number"],
+      .fi input[type="text"],
+      .fi textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--text);
+        background: var(--input-bg);
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .fi textarea {
+        resize: vertical;
+        min-height: 64px;
+      }
+      .fi select:focus,
+      .fi input:focus,
+      .fi textarea:focus {
+        outline: none;
+        border-color: var(--primary-light);
+        box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.12);
+      }
+      .fi.risk-high select,
+      .fi.risk-high input {
+        border-color: var(--accent);
+        background: var(--danger-bg);
+      }
+      .fi.risk-med select,
+      .fi.risk-med input {
+        border-color: var(--warning);
+        background: var(--warning-bg);
+      }
+      .fi.risk-warn select,
+      .fi.risk-warn input {
+        border-color: var(--info);
+        background: var(--info-bg);
+      }
+      .fi.field-err select,
+      .fi.field-err input {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
+      }
+
+      /* Help toggle */
+      .help-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        font-size: 11px;
+        cursor: pointer;
+        margin-left: 4px;
+        flex-shrink: 0;
+        transition: all 0.2s;
+        vertical-align: middle;
+        font-weight: 700;
+        font-style: normal;
+      }
+      .help-toggle:hover {
+        background: var(--primary-bg);
+        color: var(--primary);
+      }
+      .help-content {
+        display: none;
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-top: 5px;
+        padding: 8px 10px;
+        background: var(--surface-alt);
+        border-radius: 6px;
+        line-height: 1.55;
+        text-transform: none;
+        letter-spacing: 0;
+        font-weight: 400;
+        border-left: 3px solid var(--border);
+      }
+      .help-content.open {
+        display: block;
+      }
+
+      /* ===== SECTION DIVIDER ===== */
+      .sdiv {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 22px 0 14px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--primary);
+      }
+      .sdiv::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      /* ===== CCI ===== */
+      .cci-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 4px;
+      }
+      .cci-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .cci-item:hover {
+        background: var(--surface-alt);
+      }
+      .cci-item input {
+        accent-color: var(--primary);
+        width: 16px;
+        height: 16px;
+      }
+      .cci-w {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        background: var(--surface-alt);
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: var(--text-muted);
+      }
+
+      /* ===== BUTTONS ===== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn:focus-visible,
+      .theme-btn:focus-visible,
+      .nav-t:focus-visible,
+      .help-toggle:focus-visible,
+      .fi select:focus-visible,
+      .fi input:focus-visible,
+      .fi textarea:focus-visible {
+        outline: 2px solid var(--primary-light);
+        outline-offset: 2px;
+      }
+      .btn-p {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-p:hover {
+        filter: brightness(1.15);
+      }
+      .btn-s {
+        background: var(--success);
+        color: #fff;
+      }
+      .btn-s:hover {
+        filter: brightness(1.1);
+      }
+      .btn-o {
+        background: transparent;
+        color: var(--primary);
+        border: 1.5px solid var(--primary);
+      }
+      .btn-o:hover {
+        background: var(--primary-bg);
+      }
+      .btn-sm {
+        padding: 6px 12px;
+        font-size: 12.5px;
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border);
+      }
+      .btn-ghost:hover {
+        background: var(--surface-alt);
+      }
+
+      /* ===== STICKY BAR ===== */
+      .sticky-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 12px 20px;
+        z-index: 50;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.08);
+        backdrop-filter: blur(8px);
+      }
+      [data-theme="dark"] .sticky-bar {
+        box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.3);
+      }
+
+      /* ===== CHECKLIST ===== */
+      .checklist {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .ck-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        border: 1.5px solid var(--border-light);
+        transition: all 0.3s;
+      }
+      .ck-item.pass {
+        background: var(--success-bg);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .ck-item.fail {
+        background: var(--danger-bg);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .ck-item.unknown {
+        background: var(--surface-alt);
+        border-color: var(--border);
+        color: var(--text-muted);
+      }
+      .ck-icon {
+        font-size: 16px;
+        width: 20px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+
+      /* ===== RESULTS ===== */
+      .res-card {
+        border-left: 4px solid;
+        padding: 16px 20px;
+        border-radius: 0 var(--radius) var(--radius) 0;
+        margin-bottom: 12px;
+      }
+      .res-card.onco {
+        border-color: var(--warning);
+        background: var(--warning-bg);
+      }
+      .res-card.surg {
+        border-color: var(--accent);
+        background: var(--danger-bg);
+      }
+      .res-card.rec {
+        border-color: var(--primary);
+        background: var(--primary-bg);
+      }
+      .res-card.surv {
+        border-color: var(--success);
+        background: var(--success-bg);
+      }
+      .res-lbl {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        margin-bottom: 4px;
+      }
+      .res-val {
+        font-size: 28px;
+        font-weight: 700;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .res-det {
+        font-size: 13px;
+        margin-top: 5px;
+      }
+      .risk-meter {
+        height: 8px;
+        background: var(--surface-alt);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 8px;
+      }
+      .risk-meter-fill {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.6s ease-out;
+      }
+
+      /* ===== GAUGE ===== */
+      .gauge-wrap {
+        width: 220px;
+        height: 130px;
+        margin: 0 auto 12px;
+        position: relative;
+      }
+      .gauge-label {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        text-align: center;
+      }
+      .gauge-val {
+        font-size: 30px;
+        font-weight: 700;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .gauge-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      /* ===== REPORT ===== */
+      .rpt {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px 22px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+        line-height: 1.85;
+        white-space: pre-wrap;
+        max-height: 520px;
+        overflow-y: auto;
+      }
+
+      /* ===== EVIDENCE TABLE ===== */
+      .ev-tbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .ev-tbl th {
+        background: var(--primary);
+        color: #fff;
+        padding: 10px 12px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+      [data-theme="dark"] .ev-tbl th {
+        background: var(--primary-bg);
+        color: var(--primary);
+      }
+      .ev-tbl td {
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .ev-tbl tr:nth-child(even) td {
+        background: var(--surface-alt);
+      }
+      .ev-tbl .orc {
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 600;
+        color: var(--warning);
+      }
+
+      /* ===== COLLAPSIBLE ===== */
+      .coll-btn {
+        width: 100%;
+        text-align: left;
+        background: var(--surface-alt);
+        border: 1px solid var(--border-light);
+        padding: 11px 16px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 4px;
+        transition: background 0.2s;
+      }
+      .coll-btn:hover {
+        background: var(--primary-bg);
+      }
+      .coll-body {
+        display: none;
+        padding: 12px 4px;
+      }
+      .coll-body.open {
+        display: block;
+      }
+
+      /* ===== DISCLAIMER ===== */
+      .disc {
+        background: #fef9e7;
+        border: 1px solid #f0d86e;
+        border-radius: var(--radius);
+        padding: 14px 18px;
+        font-size: 13px;
+        color: #7d6608;
+        margin-top: 16px;
+      }
+      [data-theme="dark"] .disc {
+        background: #352a05;
+        border-color: #6b5c10;
+        color: #fbbf24;
+      }
+
+      /* ===== WARN BANNER ===== */
+      .warn-banner {
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        margin-top: 8px;
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .warn-banner.info {
+        background: var(--info-bg);
+        color: var(--info);
+        border: 1px solid rgba(41, 128, 185, 0.2);
+      }
+      .warn-banner.warn {
+        background: var(--warning-bg);
+        color: #7d5a08;
+        border: 1px solid rgba(230, 126, 34, 0.2);
+      }
+      [data-theme="dark"] .warn-banner.warn {
+        color: var(--warning);
+      }
+
+      /* ===== INCLUDE CHECKBOX ===== */
+      .inc-chk {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        cursor: pointer;
+        white-space: nowrap;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      .inc-chk input {
+        accent-color: var(--primary);
+        width: 15px;
+        height: 15px;
+      }
+
+      /* ===== PIECEMEAL WARNINGS ===== */
+      .pw {
+        display: none;
+        font-size: 11.5px;
+        color: #8b5e00;
+        margin-top: 4px;
+        padding: 5px 8px;
+        background: #fef3d0;
+        border-radius: 5px;
+        border-left: 3px solid #e6a817;
+        line-height: 1.4;
+      }
+      [data-theme="dark"] .pw {
+        background: #352a05;
+        color: #fbbf24;
+        border-color: #8b6914;
+      }
+      .pw.show {
+        display: block;
+      }
+
+      /* ===== TOAST ===== */
+      .toast {
+        position: fixed;
+        bottom: 80px;
+        right: 20px;
+        background: var(--success);
+        color: #fff;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: var(--shadow-md);
+        transform: translateY(80px);
+        transition: transform 0.3s;
+        z-index: 100;
+      }
+
+      @keyframes riseIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .card,
+      .workflow-item {
+        animation: riseIn 0.35s ease both;
+      }
+      .toast.show {
+        transform: translateY(0);
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 640px) {
+        .workflow-strip {
+          grid-template-columns: 1fr;
+        }
+        .fg {
+          grid-template-columns: 1fr;
+        }
+        .hdr h1 {
+          font-size: 18px;
+        }
+        .nav-t {
+          font-size: 11.5px;
+          padding: 9px 6px;
+        }
+        .res-val {
+          font-size: 24px;
+        }
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .card {
+          padding: 16px 18px;
+        }
+        .app {
+          padding: 12px;
+        }
+        .nav {
+          top: 6px;
+        }
+      }
+
+      /* ===== UTILITIES ===== */
+      .hidden {
+        display: none !important;
+      }
+      .mt-8 {
+        margin-top: 8px;
+      }
+      .mt-14 {
+        margin-top: 14px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      @media (max-width: 640px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      .text-c {
+        text-align: center;
+      }
+
+      /* ===== PRINT ===== */
+      @media print {
+        .nav,
+        .sticky-bar,
+        .hdr,
+        .disc,
+        .btn {
+          display: none;
+        }
+        body {
+          background: #fff;
+          font-size: 12px;
+        }
+        .card {
+          box-shadow: none;
+          border: 1px solid #ccc;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- HEADER -->
+      <header class="hdr">
+        <div>
+          <h1>Protocolo CCR pT1 sobre Pólipo</h1>
+          <div class="sub">
+            Informe estructurado AP + Cálculo de riesgo individualizado
+          </div>
+          <div class="hdr-badges">
+            <span class="hdr-badge">AJCC 8ª Ed.</span
+            ><span class="hdr-badge">ESGE 2024</span
+            ><span class="hdr-badge">AGA 2025</span>
+            <span class="hdr-badge">CAP Synoptic</span
+            ><span class="hdr-badge">ITBCC</span
+            ><span class="hdr-badge">v3.0</span>
+          </div>
+        </div>
+        <div class="hdr-right">
+          <button
+            class="theme-btn"
+            onclick="toggleTheme()"
+            title="Cambiar tema"
+          >
+            🌓
+          </button>
+        </div>
+      </header>
+
+      <section class="workflow-strip" aria-label="Resumen de flujo">
+        <div class="workflow-item">
+          <div class="workflow-top">
+            <span class="workflow-label">Completitud crítica</span>
+            <span class="workflow-value" id="wfPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="wfFill"></div>
+          </div>
+        </div>
+        <div class="workflow-item">
+          <div class="workflow-top">
+            <span class="workflow-label">Campos obligatorios</span>
+            <span class="workflow-value" id="wfReq">0/6</span>
+          </div>
+          <div style="font-size: 12px; color: var(--text-secondary)">
+            Histología, grado, ILV, TB, IPN y margen profundo
+          </div>
+        </div>
+        <div class="workflow-item">
+          <div class="workflow-top">
+            <span class="workflow-label">Estado actual</span>
+            <span class="workflow-value" id="wfState">Pendiente</span>
+          </div>
+          <div style="font-size: 12px; color: var(--text-secondary)">
+            Completa el protocolo y genera informe + riesgo
+          </div>
+        </div>
+      </section>
+
+      <!-- NAV -->
+      <nav class="nav" id="mainNav">
+        <button class="nav-t on" data-p="protocol">📋 Protocolo</button>
+        <button class="nav-t" data-p="report">📄 Informe LIS</button>
+        <button class="nav-t" data-p="risk">⚖️ Riesgo</button>
+        <button class="nav-t" data-p="evidence">📚 Evidencia</button>
+        <button class="nav-t" data-p="document">📖 Documento</button>
+      </nav>
+
+      <!-- ===== PANEL: PROTOCOLO ===== -->
+      <div class="pnl on" id="p-protocol">
+        <!-- DATOS PACIENTE -->
+        <div class="card">
+          <div class="card-t">
+            <span class="ic">👤</span> Datos del Paciente
+            <span
+              style="
+                font-size: 11px;
+                font-weight: 400;
+                color: var(--text-muted);
+              "
+              >(Opcionales — para riesgo quirúrgico)</span
+            >
+            <div class="card-t-right">
+              <label class="inc-chk"
+                ><input type="checkbox" id="chk_pac" /> Incluir en
+                informe</label
+              >
+            </div>
+          </div>
+          <div class="fg">
+            <div class="fi">
+              <label>ID / NHC <span class="badge b-op">OPC</span></label
+              ><input
+                type="text"
+                id="f_nhc"
+                placeholder="Nº historia clínica"
+              />
+            </div>
+            <div class="fi">
+              <label>Edad <span class="badge b-op">OPC</span></label
+              ><input
+                type="number"
+                id="f_edad"
+                min="18"
+                max="110"
+                placeholder="Años"
+              />
+            </div>
+            <div class="fi">
+              <label>Sexo <span class="badge b-op">OPC</span></label>
+              <select id="f_sexo">
+                <option value="">—</option>
+                <option>Masculino</option>
+                <option>Femenino</option>
+              </select>
+            </div>
+            <div class="fi">
+              <label>ASA <span class="badge b-op">OPC</span></label>
+              <select id="f_asa">
+                <option value="">—</option>
+                <option value="1">I — Sano</option>
+                <option value="2">II — Enf. sistémica leve</option>
+                <option value="3">III — Enf. sistémica grave</option>
+                <option value="4">IV — Amenaza vital</option>
+                <option value="5">V — Moribundo</option>
+              </select>
+            </div>
+          </div>
+          <div class="sdiv">Índice de Comorbilidad de Charlson</div>
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              flex-wrap: wrap;
+            "
+          >
+            <div class="fi" style="width: 120px">
+              <label>CCI <span class="badge b-op">OPC</span></label
+              ><input type="number" id="f_cci" min="0" value="0" />
+            </div>
+            <button
+              type="button"
+              class="btn btn-ghost btn-sm"
+              onclick="
+                document.getElementById('cciSec').classList.toggle('hidden')
+              "
+            >
+              ▸ Calcular
+            </button>
+          </div>
+          <div id="cciSec" class="hidden" style="margin-top: 8px">
+            <div class="cci-grid" id="cciGrid"></div>
+            <div style="margin-top: 6px; font-size: 12px; font-weight: 600">
+              CCI:
+              <span
+                id="cciRes"
+                style="
+                  font-family: &quot;JetBrains Mono&quot;;
+                  color: var(--primary);
+                "
+                >0</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- DATOS ENDOSCOPIA -->
+        <div class="card">
+          <div class="card-t">
+            <span class="ic">🔬</span> Datos Endoscópicos
+            <span
+              style="
+                font-size: 11px;
+                font-weight: 400;
+                color: var(--text-muted);
+              "
+              >(Opcionales)</span
+            >
+            <div class="card-t-right">
+              <label class="inc-chk"
+                ><input type="checkbox" id="chk_endo" /> Incluir en
+                informe</label
+              >
+            </div>
+          </div>
+          <div class="fg">
+            <div class="fi">
+              <label>Localización <span class="badge b-op">OPC</span></label>
+              <select id="f_loc">
+                <option value="">—</option>
+                <option>Ciego</option>
+                <option>Colon ascendente</option>
+                <option>Ángulo hepático</option>
+                <option>Colon transverso</option>
+                <option>Ángulo esplénico</option>
+                <option>Colon descendente</option>
+                <option>Sigma</option>
+                <option>Unión rectosigmoidea</option>
+                <option>Recto</option>
+              </select>
+            </div>
+            <div class="fi">
+              <label
+                >Clasificación de París
+                <span class="badge b-op">OPC</span></label
+              >
+              <select id="f_paris">
+                <option value="">—</option>
+                <option value="0-Ip (Pediculado)">0-Ip (Pediculado)</option>
+                <option value="0-Isp (Subpediculado)">
+                  0-Isp (Subpediculado)
+                </option>
+                <option value="0-Is (Sésil)">0-Is (Sésil)</option>
+                <option value="0-IIa (Plano elevado)">
+                  0-IIa (Plano elevado)
+                </option>
+                <option value="0-IIb (Plano)">0-IIb (Plano)</option>
+                <option value="0-IIc (Plano deprimido)">
+                  0-IIc (Plano deprimido)
+                </option>
+                <option value="0-IIa+IIc">0-IIa+IIc (Mixto)</option>
+                <option value="0-Is+IIc">0-Is+IIc (Mixto)</option>
+              </select>
+            </div>
+            <div class="fi">
+              <label
+                >Tamaño endo. (mm) <span class="badge b-op">OPC</span></label
+              ><input
+                type="number"
+                id="f_tam_e"
+                min="1"
+                max="200"
+                placeholder="mm"
+              />
+            </div>
+            <div class="fi">
+              <label
+                >Técnica de resección <span class="badge b-op">OPC</span></label
+              >
+              <select id="f_tec">
+                <option value="">—</option>
+                <option>Polipectomía con asa caliente</option>
+                <option>Polipectomía con asa fría</option>
+                <option>Resección mucosa endoscópica (RME)</option>
+                <option>Disección submucosa endoscópica (DSE)</option>
+                <option>Resección transmural endoscópica (EFTR)</option>
+                <option>Otra</option>
+              </select>
+            </div>
+            <div class="fi">
+              <label
+                >Tipo de resección <span class="badge b-op">OPC</span></label
+              >
+              <select
+                id="f_restipo"
+                onchange="
+                  onPiecemealChange();
+                  updateChecklist();
+                "
+              >
+                <option value="">—</option>
+                <option>En bloque</option>
+                <option>Fragmentada (piecemeal)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- HISTOPATOLOGÍA -->
+        <div class="card">
+          <div class="card-t">
+            <span class="ic">🧬</span> Histopatología (Anatomía Patológica)
+          </div>
+
+          <div class="sdiv">Componente adenomatoso</div>
+          <div class="fg">
+            <div class="fi">
+              <label
+                >Tipo adenoma precursor
+                <span class="badge b-op">OPC</span></label
+              >
+              <select id="f_adtipo">
+                <option value="">—</option>
+                <option>Adenoma tubular</option>
+                <option>Adenoma tubulovelloso</option>
+                <option>Adenoma velloso</option>
+                <option>Adenoma serrado sésil con displasia</option>
+                <option>Adenoma serrado tradicional</option>
+                <option>No identificable</option>
+              </select>
+            </div>
+            <div class="fi">
+              <label
+                >Tamaño total pólipo/adenoma (mm)
+                <span class="badge b-re">REC</span></label
+              ><input
+                type="number"
+                id="f_tam_h"
+                min="1"
+                max="200"
+                placeholder="mm"
+              />
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                Dimensión mayor de la pieza/adenoma completo. Distinguir del
+                tamaño del carcinoma invasor (EpiT1).
+              </div>
+            </div>
+          </div>
+
+          <div class="sdiv">Carcinoma invasor</div>
+          <div class="fg">
+            <div class="fi">
+              <label
+                >Tamaño del carcinoma invasor (mm)
+                <span class="badge b-re">REC</span></label
+              ><input
+                type="number"
+                id="f_tam_ca"
+                min="0.1"
+                step="0.1"
+                max="200"
+                placeholder="mm"
+              />
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                Dimensión mayor del componente invasivo (no del adenoma).
+                Registrar separado del tamaño total del pólipo. Exigido por
+                checklist EpiT1 (Cuatrecasas/Pellisé).
+              </div>
+              <div class="pw" data-pw>
+                ⚠ Piecemeal: tamaño del carcinoma no medible con fiabilidad. El
+                componente invasivo puede estar repartido entre fragmentos.
+              </div>
+            </div>
+            <div class="fi" id="fi_histo">
+              <label
+                >Tipo histológico <span class="badge b-ob">OBL</span>
+                <span class="or-tag">Subtipos adversos: OR ~3–4</span></label
+              >
+              <select id="f_histo" required onchange="applyRiskColor(this)">
+                <option value="">Seleccione...</option>
+                <option value="Adenocarcinoma NOS">Adenocarcinoma NOS</option>
+                <option value="Adenocarcinoma mucinoso (>50%)">
+                  Adenocarcinoma mucinoso (&gt;50%)
+                </option>
+                <option value="Carcinoma células anillo de sello">
+                  Ca. células en anillo de sello
+                </option>
+                <option value="Carcinoma micropapilar">
+                  Carcinoma micropapilar
+                </option>
+                <option value="Carcinoma medular">Carcinoma medular</option>
+                <option value="Adenocarcinoma serrado">
+                  Adenocarcinoma serrado
+                </option>
+                <option value="Carcinoma adenoescamoso">
+                  Carcinoma adenoescamoso
+                </option>
+                <option value="Carcinoma indiferenciado">
+                  Carcinoma indiferenciado
+                </option>
+                <option value="Otro">Otro</option>
+              </select>
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                Mucinoso (&gt;50%), anillo sello, micropapilar: subtipos
+                adversos con mayor riesgo de MLN (OR ~3-4). Especialmente anillo
+                de sello y micropapilar.
+              </div>
+            </div>
+
+            <div class="fi" id="fi_grado">
+              <label
+                >Grado de diferenciación <span class="badge b-ob">OBL</span>
+                <span class="or-tag"
+                  >OR univ. 5.60 · OR multiv. 2.14 · MLN si G3/G4: ~14%</span
+                ></label
+              >
+              <select
+                id="f_grado"
+                required
+                onchange="
+                  applyRiskColor(this);
+                  updateChecklist();
+                "
+              >
+                <option value="">Seleccione...</option>
+                <option value="G1">
+                  G1 — Bien diferenciado (&gt;95% gland.)
+                </option>
+                <option value="G2">
+                  G2 — Moderadamente diferenciado (50-95%)
+                </option>
+                <option value="G3">
+                  G3 — Pobremente diferenciado (&lt;50%) · MLN ~14%
+                </option>
+                <option value="G4">G4 — Indiferenciado · MLN ~14%</option>
+              </select>
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                OR univ. 5.60 (IC95% 2.90–10.82) · OR multiv. 2.14 (1.39–3.28).
+                Factor independiente. Bajo grado = G1/G2. Alto grado = G3/G4.
+                Fuente: Bosch 2013, Zwager 2022.
+              </div>
+            </div>
+
+            <div class="fi" id="fi_ilv">
+              <label
+                >Invasión linfovascular (ILV)
+                <span class="badge b-ob">OBL</span>
+                <span class="or-tag"
+                  >OR 4.81 · OR multiv. 3.91 · MLN si presente: ~18%</span
+                ></label
+              >
+              <select
+                id="f_ilv"
+                required
+                onchange="
+                  applyRiskColor(this);
+                  updateChecklist();
+                  checkILV();
+                "
+              >
+                <option value="">Seleccione...</option>
+                <option value="No identificada">
+                  No identificada · MLN ~4-6%
+                </option>
+                <option value="Presente">Presente · MLN ~18%</option>
+                <option value="Indeterminada">Indeterminada</option>
+              </select>
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                Factor más consistente y potente. OR univ. 4.81 (3.14–7.37),
+                multiv. 3.91 (2.62–5.84). Considerar IHQ (D2-40, CD31) si
+                dudoso. Fuente: Bosch 2013, Zwager 2022.
+              </div>
+              <div id="ilv_warn" class="hidden warn-banner warn">
+                ⚠ ILV indeterminada: se asumirá como ausente para el cálculo,
+                pero se recomienda completar con IHQ (D2-40/CD31) para una
+                evaluación precisa del riesgo.
+              </div>
+              <div class="pw" data-pw>
+                ⚠ Piecemeal: la zona de invasión más profunda puede estar en un
+                fragmento mal orientado. Un resultado "No identificada" podría
+                infraestimar el riesgo real. Considerar IHQ (D2-40/CD31) de
+                forma sistemática.
+              </div>
+            </div>
+
+            <div class="fi">
+              <label
+                >Inv. linfática (D2-40) <span class="badge b-re">REC</span>
+                <span class="or-tag">OR 5.19 (IHQ) · MLN ~20%</span></label
+              >
+              <select id="f_invl">
+                <option value="">No evaluada</option>
+                <option value="No identificada">No identificada</option>
+                <option value="Presente">Presente</option>
+              </select>
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                OR 5.19 (3.31–8.15) con IHQ anti-podoplanina. Mejora
+                significativamente la detección vs H&E. Fuente: Kaneko 2015.
+              </div>
+            </div>
+
+            <div class="fi">
+              <label
+                >Inv. venosa (elástica/CD31) <span class="badge b-re">REC</span>
+                <span class="or-tag"
+                  >OR ~3.5 · Metástasis hematógenas</span
+                ></label
+              >
+              <select id="f_invv">
+                <option value="">No evaluada</option>
+                <option value="No identificada">No identificada</option>
+                <option value="Presente">Presente</option>
+              </select>
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                Tinción elástica o IHQ CD31 mejoran la detección. Se asocia más
+                con metástasis hematógenas a distancia que linfáticas.
+              </div>
+            </div>
+
+            <div class="fi" id="fi_tb">
+              <label
+                >Tumor Budding (ITBCC) <span class="badge b-ob">OBL</span>
+                <span class="or-tag"
+                  >OR univ. 7.45 · OR multiv. 2.83 · MLN Bd3: ~18-25%</span
+                ></label
+              >
+              <select
+                id="f_tb"
+                required
+                onchange="
+                  applyRiskColor(this);
+                  updateChecklist();
+                  checkTB();
+                "
+              >
+                <option value="">Seleccione...</option>
+                <option value="Bd1">Bd1 — Bajo (0-4 buds) · MLN ~4%</option>
+                <option value="Bd2">
+                  Bd2 — Intermedio (5-9) · MLN ~10-12%
+                </option>
+                <option value="Bd3">Bd3 — Alto (≥10) · MLN ~18-25%</option>
+                <option value="No evaluado">No evaluado</option>
+              </select>
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                OR univ. 7.45 (4.27–13.02), multiv. 2.83 (2.06–3.88). Factor
+                independiente robusto. Hotspot 0.785mm² (×20). Bd2/Bd3 = alto
+                riesgo (AGA 2025). Fuente: Kaneko 2015, Zwager 2022, Ueno 2004.
+              </div>
+              <div id="tb_warn" class="hidden warn-banner warn">
+                ⚠ TB no evaluado: el riesgo de MLN puede estar infravalorado. Se
+                recomienda evaluar TB según ITBCC para una estratificación
+                precisa.
+              </div>
+              <div class="pw" data-pw>
+                ⚠ Piecemeal: el frente invasivo puede estar repartido entre
+                fragmentos. El hotspot de TB puede no ser representativo. Un
+                resultado Bd1 podría infraestimar el grado real.
+              </div>
+            </div>
+
+            <div class="fi">
+              <label>Nº buds hotspot <span class="badge b-op">OPC</span></label
+              ><input type="number" id="f_tbc" min="0" placeholder="Nº buds" />
+            </div>
+
+            <div class="fi" id="fi_ipn">
+              <label
+                >Invasión perineural (IPN) <span class="badge b-ob">OBL</span>
+                <span class="or-tag"
+                  >OR ~5.0 (2.8–8.9) · MLN si presente: ~15-20%</span
+                ></label
+              >
+              <select
+                id="f_ipn"
+                required
+                onchange="
+                  applyRiskColor(this);
+                  updateChecklist();
+                "
+              >
+                <option value="">Seleccione...</option>
+                <option value="No identificada">No identificada</option>
+                <option value="Presente">Presente · MLN ~15-20%</option>
+              </select>
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                Infrecuente en pT1 (&lt;5%), pero si presente es factor de alto
+                riesgo. USMSTF y ESGE lo consideran criterio de alto riesgo.
+              </div>
+              <div class="pw" data-pw>
+                ⚠ Piecemeal: la IPN puede pasar desapercibida si la zona de
+                invasión profunda está en un fragmento sin tejido perineural
+                evaluable.
+              </div>
+            </div>
+
+            <div class="fi" id="fi_pdc">
+              <label
+                >PDC (Poorly Differentiated Clusters)
+                <span class="badge b-re">REC</span>
+                <span class="or-tag"
+                  >Predictor independiente MLN · κ interobs. 0.906 · EpiT1</span
+                ></label
+              >
+              <select
+                id="f_pdc"
+                onchange="
+                  applyRiskColor(this);
+                  updateChecklist();
+                "
+              >
+                <option value="">—</option>
+                <option value="PDC-G1">
+                  G1 — Bajo (&lt;5 focos/campo ×20)
+                </option>
+                <option value="PDC-G2">
+                  G2 — Intermedio (5–9 focos) · Alto riesgo
+                </option>
+                <option value="PDC-G3">
+                  G3 — Alto (≥10 focos) · Alto riesgo
+                </option>
+                <option value="PDC-NE">No evaluado</option>
+              </select>
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                Grupos de ≥5 células tumorales sin formación glandular en frente
+                invasivo. Recuento en campo ×20 (1mm). Mejor reproducibilidad
+                interobservador (κ=0.906) que el grado convencional. Predictor
+                independiente de MLN con mejor AIC que otros factores (Ji et al.
+                2022). Incluido en checklist EpiT1 (Cuatrecasas/Pellisé) y
+                consenso SEOM/SEAP 2020. <strong>≠ Tumor budding:</strong> TB =
+                células aisladas o grupos de ≤4 células; PDC = grupos de ≥5
+                células sin gland. Ambos se evalúan en frente invasivo pero
+                miden fenómenos parcialmente distintos.
+              </div>
+              <div class="pw" data-pw>
+                ⚠ Piecemeal: el frente invasivo fragmentado puede infraestimar
+                el recuento de PDC.
+              </div>
+            </div>
+          </div>
+
+          <div class="sdiv">
+            Profundidad de invasión submucosa (PIS) — ⚠ No independiente en
+            multivariante
+          </div>
+          <div class="fg">
+            <div class="fi" id="fi_hag">
+              <label
+                >Haggitt (pediculados) <span class="badge b-co">COND</span>
+                <span class="or-tag"
+                  >OR univ. 2.58 · Niv.4: MLN ~12% (2.6% aislado)</span
+                ></label
+              >
+              <select
+                id="f_hag"
+                onchange="
+                  applyRiskColor(this);
+                  updateChecklist();
+                "
+              >
+                <option value="">N/A</option>
+                <option value="Nivel 1">Niv.1 — Cabeza · MLN ~1%</option>
+                <option value="Nivel 2">Niv.2 — Cuello · MLN ~1-2%</option>
+                <option value="Nivel 3">Niv.3 — Tallo · MLN ~2-3%</option>
+                <option value="Nivel 4">
+                  Niv.4 — Base/pared · MLN ~12% (2.6% aislado)
+                </option>
+              </select>
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                Haggitt 1-3: superficial, bajo riesgo. Haggitt 4 = invasión
+                profunda ≡ ≥SM2. Solo disponible para pediculados (0-Ip).
+              </div>
+            </div>
+
+            <div class="fi" id="fi_kik">
+              <label
+                >Kikuchi (sésiles/planos) <span class="badge b-co">COND</span>
+                <span class="or-tag"
+                  >OR multiv. 1.73 (NS) · SM3 aislado: solo 2.6% MLN</span
+                ></label
+              >
+              <select
+                id="f_kik"
+                onchange="
+                  applyRiskColor(this);
+                  updateChecklist();
+                "
+              >
+                <option value="">N/A</option>
+                <option value="SM1">SM1 (&lt;1000 µm) · MLN ~2-3%</option>
+                <option value="SM2">
+                  SM2 (tercio medio) · MLN ~8% (2.6% aislado)
+                </option>
+                <option value="SM3">
+                  SM3 (≥1000 µm) · MLN ~12% (2.6% aislado)
+                </option>
+                <option value="No evaluable">No evaluable</option>
+              </select>
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                ⚠ Zwager 2022 (Gastroenterology, 67 estudios, 21.238 pac.): OR
+                multiv. 1.73 (0.96–3.12) = NO significativo. PIS profunda
+                aislada (sin ILV, G3, TB alto): riesgo MLN = solo 2.6%. No debe
+                indicar cirugía por sí sola.
+              </div>
+              <div class="pw" data-pw>
+                ⚠ Piecemeal: la muscularis mucosae puede estar ausente o
+                fragmentada por artefacto. La clasificación Kikuchi y la
+                medición en µm pierden su punto de referencia. El nivel real de
+                invasión puede ser mayor.
+              </div>
+            </div>
+
+            <div class="fi">
+              <label>PIS medida (µm) <span class="badge b-re">REC</span></label>
+              <input
+                type="number"
+                id="f_pis"
+                min="0"
+                max="50000"
+                placeholder="µm"
+                onchange="updateChecklist()"
+              />
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                &lt;1000 µm (SM1): MLN ~2-3%. ≥1000 µm: MLN global ~10-12%, pero
+                solo 2.6% si factor aislado. Medir desde borde inferior de
+                muscularis mucosae.
+              </div>
+              <div class="pw" data-pw>
+                ⚠ Piecemeal: la medición en µm puede ser no fiable si la
+                muscularis mucosae no es identificable como referencia en los
+                fragmentos.
+              </div>
+            </div>
+          </div>
+
+          <div class="sdiv">Márgenes de resección</div>
+          <div class="fg">
+            <div class="fi" id="fi_marg">
+              <label
+                >Margen profundo (vertical) <span class="badge b-ob">OBL</span>
+                <span class="or-tag"
+                  >R1: enf. residual ~16-21% · ≤1mm aislado: ~2.9%</span
+                ></label
+              >
+              <select
+                id="f_marg"
+                required
+                onchange="
+                  applyRiskColor(this);
+                  updateChecklist();
+                "
+              >
+                <option value="">Seleccione...</option>
+                <option value="Libre >1 mm">Libre &gt;1 mm</option>
+                <option value="Libre ≤1 mm">
+                  Libre ≤1 mm · ~2.9% si aislado (ESGE)
+                </option>
+                <option value="Afecto (R1)">
+                  Afecto / R1 · Enf. residual ~16-21%
+                </option>
+                <option value="No valorable (Rx)">No valorable (Rx)</option>
+              </select>
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                R1: muy alto riesgo de enfermedad residual. Libre ≤1mm como
+                factor aislado: riesgo solo ~2.9% (ESGE 2024). Rx frecuente en
+                resección fragmentada.
+              </div>
+              <div class="pw" data-pw>
+                ⚠ Piecemeal: márgenes generalmente no valorables (Rx). La
+                orientación se pierde al fragmentar. Un margen aparentemente
+                "libre" en un fragmento no garantiza R0 global.
+              </div>
+            </div>
+            <div class="fi">
+              <label
+                >Distancia margen (mm)
+                <span class="badge b-re">REC</span></label
+              ><input
+                type="number"
+                id="f_margd"
+                min="0"
+                step="0.1"
+                placeholder="mm"
+              />
+            </div>
+            <div class="fi">
+              <label>Margen lateral <span class="badge b-re">REC</span></label>
+              <select id="f_margl">
+                <option value="">—</option>
+                <option>Libre</option>
+                <option>Afecto por componente adenomatoso</option>
+                <option>No valorable</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sdiv">Datos complementarios</div>
+          <div class="fg">
+            <div class="fi">
+              <label
+                >Estado MMR / MSI <span class="badge b-re">REC</span></label
+              >
+              <select id="f_mmr">
+                <option value="">—</option>
+                <option>MMR conservado (pMMR)</option>
+                <option>Deficiente en MMR (dMMR)</option>
+              </select>
+              <i class="help-toggle" onclick="toggleHelp(this)">?</i>
+              <div class="help-content">
+                IHQ: MLH1, MSH2, MSH6, PMS2. Relevante para Lynch y pronóstico
+                general.
+              </div>
+            </div>
+            <div class="fi">
+              <label
+                >Muscularis mucosae <span class="badge b-op">OPC</span></label
+              >
+              <select id="f_mm">
+                <option value="">—</option>
+                <option>Intacta</option>
+                <option>Fragmentada/disrupta por tumor</option>
+              </select>
+              <div class="pw" data-pw>
+                ⚠ Piecemeal: la disrupción de la muscularis mucosae puede ser
+                artefactual (por fragmentación) y no necesariamente tumoral.
+                Interpretar con cautela.
+              </div>
+            </div>
+          </div>
+          <div class="fi mt-14" style="grid-column: 1/-1">
+            <label
+              >Conclusión diagnóstica (texto libre)
+              <span class="badge b-op">OPC</span></label
+            >
+            <textarea
+              id="f_concl"
+              placeholder="Conclusión diagnóstica, comentarios adicionales..."
+            ></textarea>
+          </div>
+
+          <!-- R1/Rx/Piecemeal banner -->
+          <div
+            id="radicalityBanner"
+            class="hidden"
+            style="
+              margin-top: 14px;
+              padding: 12px 16px;
+              border-radius: 8px;
+              border: 2px solid var(--accent);
+              background: var(--danger-bg);
+            "
+          ></div>
+
+          <!-- CHECKLIST: CRITERIOS MAYORES (ESGE/AGA/JGES) -->
+          <div class="sdiv">
+            Criterios mayores de curación endoscópica (ESGE/AGA/JGES)
+          </div>
+          <div class="checklist" id="checklistMajor">
+            <div class="ck-item unknown" id="ck_grado">
+              <span class="ck-icon">○</span> Grado bajo (G1/G2)
+            </div>
+            <div class="ck-item unknown" id="ck_ilv">
+              <span class="ck-icon">○</span> Sin ILV
+            </div>
+            <div class="ck-item unknown" id="ck_tb">
+              <span class="ck-icon">○</span> TB bajo (Bd1)
+            </div>
+            <div class="ck-item unknown" id="ck_pis">
+              <span class="ck-icon">○</span> PIS superficial (&lt;1000µm)
+            </div>
+            <div class="ck-item unknown" id="ck_marg">
+              <span class="ck-icon">○</span> Margen libre (R0)
+            </div>
+            <div class="ck-item unknown" id="ck_ipn">
+              <span class="ck-icon">○</span> Sin IPN
+            </div>
+          </div>
+          <div class="sdiv" style="font-size: 11.5px; color: var(--text-muted)">
+            Factores complementarios / emergentes
+          </div>
+          <div class="checklist" id="checklistCompl">
+            <div class="ck-item unknown" id="ck_pdc">
+              <span class="ck-icon">○</span> PDC bajo (G1)
+            </div>
+            <div class="ck-item unknown" id="ck_sub">
+              <span class="ck-icon">○</span> Sin subtipo adverso
+            </div>
+          </div>
+          <div
+            id="ck_summary"
+            class="mt-8"
+            style="font-size: 12px; font-weight: 600"
+          ></div>
+
+          <!-- PANEL DE DATOS FALTANTES -->
+          <div
+            id="missingDataPanel"
+            class="hidden mt-14"
+            style="
+              padding: 12px 16px;
+              border-radius: 8px;
+              border: 1px solid var(--border);
+              background: var(--surface-alt);
+              font-size: 12px;
+            "
+          >
+            <div
+              style="font-weight: 700; color: var(--text); margin-bottom: 6px"
+            >
+              Datos pendientes de evaluar
+            </div>
+            <div id="missingCritical" style="color: var(--accent)"></div>
+            <div
+              id="missingRecommended"
+              style="color: var(--text-muted); margin-top: 4px"
+            ></div>
+          </div>
+        </div>
+      </div>
+      <!-- end p-protocol -->
+
+      <!-- ===== PANEL: INFORME LIS ===== -->
+      <div class="pnl" id="p-report">
+        <div class="card">
+          <div
+            class="card-t"
+            style="justify-content: space-between; flex-wrap: wrap; gap: 8px"
+          >
+            <span
+              ><span class="ic">📄</span> Informe Estructurado para LIS</span
+            >
+            <div
+              style="
+                display: flex;
+                gap: 6px;
+                flex-wrap: wrap;
+                align-items: center;
+              "
+            >
+              <label class="inc-chk"
+                ><input type="checkbox" id="chk_riesgo" checked /> Incluir
+                evaluación de riesgo</label
+              >
+              <select
+                id="rptFormat"
+                class="btn btn-ghost btn-sm"
+                style="font-weight: 500"
+                onchange="generateReport()"
+              >
+                <option value="sinoptico">Sinóptico CAP</option>
+                <option value="corto">LIS corto (esencial)</option>
+                <option value="narrativo">Narrativo</option>
+              </select>
+              <button class="btn btn-s btn-sm" onclick="copyReport()">
+                📋 Copiar
+              </button>
+            </div>
+          </div>
+          <div
+            id="rptEmpty"
+            class="text-c"
+            style="padding: 40px; color: var(--text-muted)"
+          >
+            Complete el protocolo y pulse "Generar".
+          </div>
+          <div id="rptBody" class="hidden">
+            <div class="rpt" id="rptText"></div>
+            <div class="disc mt-14">
+              <strong>⚠️</strong> Plantilla automática. Debe ser revisada,
+              modificada y validada por el patólogo responsable.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PANEL: RIESGO ===== -->
+      <div class="pnl" id="p-risk">
+        <div
+          id="rskEmpty"
+          class="card text-c"
+          style="padding: 40px; color: var(--text-muted)"
+        >
+          Complete el protocolo y pulse "Generar".
+        </div>
+        <div id="rskBody" class="hidden">
+          <!-- Data completeness -->
+          <div
+            id="rskCompleteness"
+            class="hidden card"
+            style="border-left: 4px solid var(--warning)"
+          ></div>
+
+          <!-- Factors -->
+          <div class="card">
+            <div class="card-t">
+              <span class="ic">🎯</span> Factores de riesgo identificados
+            </div>
+            <div id="rskFactors"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-t" style="color: var(--warning)">
+                <span class="ic">🔶</span> Riesgo Oncológico (MLN)
+              </div>
+              <div class="gauge-wrap">
+                <canvas id="gaugeCanvas" width="220" height="130"></canvas>
+                <div class="gauge-label">
+                  <div class="gauge-val" id="gaugeVal">—</div>
+                  <div class="gauge-sub" id="gaugeSub">
+                    Estimación orientativa
+                  </div>
+                </div>
+              </div>
+              <!-- Risk category -->
+              <div
+                id="rskCategory"
+                style="text-align: center; margin: 8px 0"
+              ></div>
+              <!-- Range -->
+              <div
+                id="rskRange"
+                style="
+                  text-align: center;
+                  font-size: 12px;
+                  color: var(--text-secondary);
+                "
+              ></div>
+              <!-- Scenarios (ILV indeterminada) -->
+              <div
+                id="rskScenarios"
+                class="hidden mt-8"
+                style="
+                  padding: 10px;
+                  border-radius: 6px;
+                  background: var(--surface-alt);
+                  font-size: 12px;
+                "
+              ></div>
+              <div
+                id="rskMlnDetail"
+                style="font-size: 12px; margin-top: 6px"
+              ></div>
+              <div
+                id="rskOrBreak"
+                style="font-size: 11px; margin-top: 6px"
+              ></div>
+            </div>
+            <div class="card">
+              <div class="card-t" style="color: var(--accent)">
+                <span class="ic">🔴</span> Riesgo Quirúrgico
+                <span
+                  style="
+                    font-size: 10px;
+                    font-weight: 400;
+                    color: var(--text-muted);
+                    margin-left: 4px;
+                  "
+                  >(estimación simplificada)</span
+                >
+              </div>
+              <div class="res-card surg">
+                <div class="res-lbl" style="color: #922b21">
+                  Mortalidad perioperatoria 30 días
+                </div>
+                <div class="res-val" id="resMort" style="color: var(--accent)">
+                  —
+                </div>
+                <div class="risk-meter">
+                  <div
+                    class="risk-meter-fill"
+                    id="mMort"
+                    style="background: var(--accent); width: 0%"
+                  ></div>
+                </div>
+              </div>
+              <div class="res-card surg" style="border-color: var(--warning)">
+                <div class="res-lbl" style="color: #7d6608">
+                  Morbilidad grave (Clavien-Dindo ≥III)
+                </div>
+                <div class="res-val" id="resMorb" style="color: #c0392b">—</div>
+                <div class="risk-meter">
+                  <div
+                    class="risk-meter-fill"
+                    id="mMorb"
+                    style="background: #e67e22; width: 0%"
+                  ></div>
+                </div>
+              </div>
+              <div
+                id="rskRectalWarn"
+                class="hidden mt-8 warn-banner warn"
+                style="font-size: 11.5px"
+              >
+                ⚠ <strong>Localización rectal:</strong> considerar secuelas
+                funcionales (síndrome de resección anterior baja, riesgo de
+                estoma, impacto en calidad de vida) además de morbimortalidad.
+                La morbilidad funcional no queda reflejada en estas cifras.
+              </div>
+              <div
+                style="
+                  font-size: 10px;
+                  color: var(--text-muted);
+                  margin-top: 8px;
+                "
+              >
+                Agregación pragmática edad+ASA+CCI. No es un score validado.
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-t">
+              <span class="ic">📊</span> Comparación de estimaciones de riesgo
+            </div>
+            <div
+              style="
+                font-size: 11px;
+                color: var(--text-muted);
+                margin-bottom: 8px;
+              "
+            >
+              Ambas son estimaciones orientativas, no modelos validados
+              prospectivamente.
+            </div>
+            <div
+              style="
+                position: relative;
+                width: 100%;
+                max-width: 550px;
+                height: 260px;
+                margin: 0 auto;
+              "
+            >
+              <canvas id="riskChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-t">
+              <span class="ic">💡</span> Orientación terapéutica
+            </div>
+            <div id="rskRec"></div>
+          </div>
+          <div class="disc">
+            <strong>⚠️ Modelo heurístico no validado prospectivamente.</strong>
+            Las estimaciones de riesgo oncológico se basan en el modelo de Ha et
+            al. (2017, n=745) y OR de metaanálisis. No sustituyen juicio
+            clínico, comité multidisciplinar ni preferencias del paciente. La
+            variabilidad interobservador en patología puede afectar la
+            fiabilidad de los datos de entrada.
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PANEL: EVIDENCIA ===== -->
+      <div class="pnl" id="p-evidence">
+        <div class="card">
+          <div class="card-t">
+            <span class="ic">📚</span> Odds Ratios — Metástasis Linfática en CCR
+            pT1
+          </div>
+          <p
+            style="
+              font-size: 12px;
+              color: var(--text-secondary);
+              margin-bottom: 10px;
+            "
+          >
+            Datos de metaanálisis y estudios amplios. OR univariantes y
+            multivariantes difieren sustancialmente.
+          </p>
+          <div style="overflow-x: auto">
+            <table class="ev-tbl">
+              <thead>
+                <tr>
+                  <th>Factor</th>
+                  <th>OR (IC 95%)</th>
+                  <th>Tipo</th>
+                  <th>Fuente</th>
+                  <th>Notas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ILV</strong></td>
+                  <td class="orc">4.81 (3.14–7.37)</td>
+                  <td>Univ. MA</td>
+                  <td>Bosch 2013</td>
+                  <td>Factor más consistente</td>
+                </tr>
+                <tr>
+                  <td>ILV (D2-40)</td>
+                  <td class="orc">5.19 (3.31–8.15)</td>
+                  <td>Univ. MA</td>
+                  <td>Kaneko 2015</td>
+                  <td>IHQ mejora detección</td>
+                </tr>
+                <tr>
+                  <td>ILV (multiv.)</td>
+                  <td class="orc">3.91 (2.62–5.84)</td>
+                  <td>Multi. MA</td>
+                  <td>Zwager 2022</td>
+                  <td>Significativo en MV</td>
+                </tr>
+                <tr>
+                  <td><strong>Grado alto (G3/G4)</strong></td>
+                  <td class="orc">5.60 (2.90–10.82)</td>
+                  <td>Univ. MA</td>
+                  <td>Bosch 2013</td>
+                  <td>&lt;50% gland.</td>
+                </tr>
+                <tr>
+                  <td>Grado alto (multiv.)</td>
+                  <td class="orc">2.14 (1.39–3.28)</td>
+                  <td>Multi. MA</td>
+                  <td>Zwager 2022</td>
+                  <td>Independiente</td>
+                </tr>
+                <tr>
+                  <td><strong>TB alto</strong></td>
+                  <td class="orc">7.45 (4.27–13.02)</td>
+                  <td>Univ. MA</td>
+                  <td>Kaneko 2015</td>
+                  <td>Bd2/Bd3 ITBCC</td>
+                </tr>
+                <tr>
+                  <td>TB alto (multiv.)</td>
+                  <td class="orc">2.83 (2.06–3.88)</td>
+                  <td>Multi. MA</td>
+                  <td>Zwager 2022</td>
+                  <td>Independiente</td>
+                </tr>
+                <tr>
+                  <td><strong>PIS profunda</strong></td>
+                  <td class="orc">2.58 (2.10–3.18)</td>
+                  <td>Univ. MA</td>
+                  <td>Zwager 2022</td>
+                  <td>21.238 pac.</td>
+                </tr>
+                <tr>
+                  <td style="color: var(--accent)">PIS profunda (multiv.)</td>
+                  <td class="orc" style="color: var(--accent)">
+                    1.73 (0.96–3.12)
+                  </td>
+                  <td>Multi. MA</td>
+                  <td>Zwager 2022</td>
+                  <td style="color: var(--accent); font-weight: 600">
+                    ⚠ NO significativo
+                  </td>
+                </tr>
+                <tr>
+                  <td>PIS aislada</td>
+                  <td class="orc">Riesgo: 2.6%</td>
+                  <td>Incidencia</td>
+                  <td>Zwager 2022</td>
+                  <td>Sin ILV/G3/TB = bajo</td>
+                </tr>
+                <tr>
+                  <td><strong>IPN</strong></td>
+                  <td class="orc">~5.0 (2.8–8.9)</td>
+                  <td>Univ.</td>
+                  <td>Varios</td>
+                  <td>Infrecuente en pT1</td>
+                </tr>
+                <tr>
+                  <td><strong>Subtipo adverso</strong></td>
+                  <td class="orc">~3.0–4.0</td>
+                  <td>Univ.</td>
+                  <td>Diversos</td>
+                  <td>Anillo sello, micropapilar</td>
+                </tr>
+                <tr>
+                  <td><strong>PDC G2-G3</strong></td>
+                  <td class="orc">Indep. (mejor AIC)</td>
+                  <td>Multi.</td>
+                  <td>Ji 2022, Barresi 2014</td>
+                  <td>κ interobs. 0.906. EpiT1/SEOM-SEAP</td>
+                </tr>
+                <tr>
+                  <td>PDC (asociación N+)</td>
+                  <td class="orc">p&lt;0.0001</td>
+                  <td>Multi.</td>
+                  <td>Barresi 2014 (Virchows Arch)</td>
+                  <td>Superior a grado convencional</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-t">
+            <span class="ic">📊</span> MLN según nº factores adversos (Ha et al.
+            2017, n=745)
+          </div>
+          <table class="ev-tbl">
+            <thead>
+              <tr>
+                <th>Nº factores</th>
+                <th>MLN (%)</th>
+                <th>Interpretación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0</td>
+                <td class="orc">1.0–2.4%</td>
+                <td style="color: var(--success); font-weight: 600">
+                  Bajo → Vigilancia
+                </td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td class="orc">6.0%</td>
+                <td>Intermedio-bajo → Evaluar factor</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td class="orc">18.7%</td>
+                <td style="color: var(--warning); font-weight: 600">
+                  Intermedio-alto → Considerar cirugía
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td class="orc">36.4%</td>
+                <td style="color: var(--accent); font-weight: 600">
+                  Alto → Cirugía recomendada
+                </td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td class="orc">~50–100%</td>
+                <td style="color: var(--danger); font-weight: 600">
+                  Muy alto → Cirugía indicada
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-t">
+            <span class="ic">📋</span> Criterios de curación endoscópica
+            (ESGE/AGA/JGES)
+          </div>
+          <div style="font-size: 13px; line-height: 1.8">
+            Todos deben cumplirse:<br />
+            <span style="color: var(--success); font-weight: 600">✓</span>
+            Resección en bloque R0 (márgenes libres)<br />
+            <span style="color: var(--success); font-weight: 600">✓</span> PIS
+            superficial (&lt;1000 µm / SM1 / Haggitt 1–3)<br />
+            <span style="color: var(--success); font-weight: 600">✓</span>
+            G1/G2<br />
+            <span style="color: var(--success); font-weight: 600">✓</span> Sin
+            ILV<br />
+            <span style="color: var(--success); font-weight: 600">✓</span> TB
+            bajo/ausente (Bd1)<br />
+            <span style="color: var(--success); font-weight: 600">✓</span> Sin
+            IPN<br /><br />
+            <strong>ESGE 2024:</strong> PIS profunda aislada = 2.6% MLN → no
+            indicación absoluta de cirugía.<br />
+            <strong>AGA 2025:</strong> Bd2/Bd3 = alto riesgo. Siempre reportar
+            TB según ITBCC.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-t">
+            <span class="ic">📎</span> Fuentes y fecha de actualización
+          </div>
+          <div
+            style="
+              font-size: 12px;
+              line-height: 1.7;
+              color: var(--text-secondary);
+            "
+          >
+            <strong>Versión del protocolo:</strong> v3.1 — Marzo 2026<br />
+            <strong>Contenido revisado hasta:</strong> Marzo 2026<br />
+            <strong>Modelo de riesgo:</strong> Heurístico basado en Ha et al.
+            2017 (n=745) + moduladores por OR de metaanálisis. No validado
+            prospectivamente.<br /><br />
+            <strong>Fuentes principales:</strong><br />
+            1. Zwager LW et al. <em>Gastroenterology</em> 2022;163:174–189 (PIS
+            profunda, 67 estudios, 21.238 pac.)<br />
+            2. Bosch SL et al. <em>Endoscopy</em> 2013;45:827–834 (MA factores
+            riesgo MLN)<br />
+            3. Kaneko I et al. <em>Int J Clin Oncol</em> 2015 (MA TB + ILV con
+            IHQ)<br />
+            4. Ha RK et al. <em>Ann Surg Treat Res</em> 2017;93:266–271 (riesgo
+            MLN por nº factores, n=745)<br />
+            5. Ji X et al. <em>BMC Gastroenterol</em> 2022;22:409 (PDC como
+            predictor, n=183)<br />
+            6. Barresi V et al. <em>Virchows Arch</em> 2014;464:655–662 (PDC en
+            pT1)<br />
+            7. Lugli A et al. <em>Mod Pathol</em> 2017;30:1299–1311 (ITBCC
+            2016)<br />
+            8. Ferlitsch M et al. <em>Endoscopy</em> 2024;56:516–545 (ESGE
+            Guideline Update 2024)<br />
+            9. Soetikno R et al. <em>Gastroenterology</em> 2025 (AGA Clinical
+            Practice Update)<br />
+            10. García-Alfonso P et al.
+            <em>Clin Transl Oncol</em> 2020;22:1976–1991 (Consenso SEOM/SEAP)<br />
+            11. Gordoa KS et al. <em>Histopathology</em> 2025 (Variabilidad
+            interobs. EpiT1, 20 patólogos)<br />
+            12. Cuatrecasas M, Pellisé M et al. <em>Endoscopy</em> 2024 (EpiT1:
+            en bloque vs piecemeal)<br />
+            13. Shivji S et al. <em>Histopathology</em> 2020;76:636–649
+            (Revisión PDC)
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PANEL: DOCUMENTO ===== -->
+      <div class="pnl" id="p-document">
+        <div class="card">
+          <div class="card-t">
+            <span class="ic">📖</span> Modelo de Decisión — Referencia
+          </div>
+          <button class="coll-btn" onclick="toggleColl(this)">
+            I. Definición y estadificación <span>▸</span>
+          </button>
+          <div class="coll-body">
+            <div style="font-size: 13px; line-height: 1.7">
+              El CCR pT1 se define como tumor cuyas células invaden la submucosa
+              tras atravesar la muscularis mucosae, sin alcanzar la muscularis
+              propria (AJCC/UICC 8ª ed.). Hasta 17% de CCR en programas de
+              cribado europeos son pT1.
+            </div>
+          </div>
+          <button class="coll-btn" onclick="toggleColl(this)">
+            II. Dilema terapéutico <span>▸</span>
+          </button>
+          <div class="coll-body">
+            <div style="font-size: 13px; line-height: 1.7">
+              <strong>Riesgo oncológico:</strong> ~10-15% CCR pT1 tienen MLN.
+              <strong>Riesgo quirúrgico:</strong> morbimortalidad colectomía
+              20-40%, mortalidad 1-3%. Las guías clasifican 70-80% como "alto
+              riesgo", pero solo 2-10.5% tienen realmente MLN.
+              <strong>Objetivo:</strong> estratificación individualizada.
+            </div>
+          </div>
+          <button class="coll-btn" onclick="toggleColl(this)">
+            III. Variables histopatológicas <span>▸</span>
+          </button>
+          <div class="coll-body">
+            <div style="font-size: 13px; line-height: 1.7">
+              <strong>ILV (OR 4.81):</strong> predictor más consistente.
+              <strong>G3/G4 (OR 5.60):</strong> factor independiente.
+              <strong>TB alto (OR 7.45 univ., 2.83 multiv.):</strong> robusto.
+              <strong>PDC G2-G3:</strong> predictor independiente con mejor AIC
+              que otros factores; κ interobs. 0.906 (Ji 2022, Barresi 2014).
+              <strong>PIS profunda (OR 2.58 univ., 1.73 multiv. NS):</strong> no
+              independiente, riesgo aislado 2.6%.
+              <strong>Margen R1:</strong> muy alto riesgo residual.
+              <strong>IPN:</strong> infrecuente pero alto riesgo.
+            </div>
+          </div>
+
+          <button class="coll-btn" onclick="toggleColl(this)">
+            III-b. Tumor Budding vs PDC — ¿en qué se diferencian? <span>▸</span>
+          </button>
+          <div class="coll-body">
+            <div style="font-size: 13px; line-height: 1.7">
+              <strong>Tumor Budding (TB)</strong> y
+              <strong>Poorly Differentiated Clusters (PDC)</strong> son dos
+              marcadores histológicos evaluados en el frente invasivo del tumor.
+              Aunque ambos reflejan la transición epitelio-mesénquima (EMT) y la
+              capacidad de diseminación tumoral, miden fenómenos parcialmente
+              distintos:<br /><br />
+
+              <div style="overflow-x: auto">
+                <table class="ev-tbl" style="font-size: 12px">
+                  <thead>
+                    <tr>
+                      <th style="width: 25%">Característica</th>
+                      <th style="width: 37%">Tumor Budding (TB)</th>
+                      <th style="width: 38%">PDC</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Definición</strong></td>
+                      <td>
+                        Célula tumoral aislada o grupo de
+                        <strong>≤4 células</strong> en el frente invasivo
+                      </td>
+                      <td>
+                        Grupo de <strong>≥5 células tumorales</strong> sin
+                        formación glandular en el frente invasivo
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Consenso de medición</strong></td>
+                      <td>
+                        ITBCC 2016 (Lugli et al.): hotspot de 0.785 mm² (campo
+                        ×20)
+                      </td>
+                      <td>
+                        Ueno/Barresi: campo ×20 (eje mayor ~1mm); se cuentan los
+                        focos
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Gradación</strong></td>
+                      <td>Bd1: 0–4 buds<br />Bd2: 5–9<br />Bd3: ≥10</td>
+                      <td>G1: &lt;5 clusters<br />G2: 5–9<br />G3: ≥10</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Tinción</strong></td>
+                      <td>H&E (± pancitoqueratina AE1/AE3 si dudoso)</td>
+                      <td>H&E (evaluable sin IHQ adicional)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Biología</strong></td>
+                      <td>
+                        Células individuales que se desprenden del frente: EMT
+                        completa, máxima capacidad migratoria
+                      </td>
+                      <td>
+                        Agregados desdiferenciados que pierden arquitectura
+                        glandular: EMT parcial, pérdida de E-cadherina,
+                        activación Wnt/β-catenina
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Reproducibilidad</strong></td>
+                      <td>
+                        Moderada-buena (κ ~0.6–0.7). Variabilidad reconocida,
+                        especialmente en casos limítrofes Bd1/Bd2
+                      </td>
+                      <td>
+                        Excelente (κ = 0.906). Más reproducible que TB y que el
+                        grado convencional
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>OR para MLN en pT1</strong></td>
+                      <td>
+                        OR univ. 7.45 (4.27–13.02)<br />OR multiv. 2.83
+                        (2.06–3.88)
+                      </td>
+                      <td>
+                        Predictor independiente con mejor AIC. Asociación
+                        significativa con N+ (p&lt;0.0001, Barresi 2014)
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>¿Se solapan?</strong></td>
+                      <td colspan="2">
+                        Parcialmente. Un tumor puede tener TB alto y PDC bajo, o
+                        viceversa. La correlación es moderada pero no completa:
+                        miden aspectos complementarios de la agresividad del
+                        frente invasivo.
+                        <strong>Se recomienda reportar ambos.</strong>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Guías que lo incluyen</strong></td>
+                      <td>ESGE 2024, AGA 2025, JGES, CAP (opcional), ITBCC</td>
+                      <td>
+                        EpiT1 (España), SEOM/SEAP 2020, JSCCR (Japón). No aún en
+                        ESGE/AGA como obligatorio
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Consejo práctico</strong></td>
+                      <td colspan="2">
+                        En la práctica, al examinar el frente invasivo para TB,
+                        el patólogo puede simultáneamente evaluar PDC: los
+                        grupos de ≥5 células que no cuente como buds (por ser
+                        demasiado grandes) son candidatos a ser PDC.
+                        <strong
+                          >Ambos se evalúan en la misma zona y con la misma
+                          técnica.</strong
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <br /><strong>Conclusión:</strong> TB y PDC son marcadores
+              complementarios, no redundantes. TB está consolidado en las guías
+              internacionales. PDC tiene evidencia creciente, excelente
+              reproducibilidad y está incluido en el checklist EpiT1 nacional.
+              Se recomienda reportar ambos en el informe de CCR pT1.
+            </div>
+          </div>
+          <button class="coll-btn" onclick="toggleColl(this)">
+            IV. Riesgo quirúrgico <span>▸</span>
+          </button>
+          <div class="coll-body">
+            <div style="font-size: 13px; line-height: 1.7">
+              <strong>Edad:</strong> mort. &lt;65→3.3%, 65-74→5.9%, 75-84→10.7%,
+              85-94→13.9%. <strong>ASA:</strong> mort. I→2%, II→4.6%, III→12.8%,
+              IV-V→31.1%. <strong>CCI:</strong> &lt;6→0.9%, ≥6→3.5%. La cirugía
+              rectal conlleva mayor morbilidad funcional.
+            </div>
+          </div>
+          <button class="coll-btn" onclick="toggleColl(this)">
+            V. Nomogramas publicados <span>▸</span>
+          </button>
+          <div class="coll-body">
+            <div style="font-size: 13px; line-height: 1.7">
+              <strong>IBC Score:</strong> ILV+TB+PIS+Grado, AUC 0.64-0.68,
+              ≥7=alto riesgo. <strong>Kajiwara (GIE 2023):</strong> C-index
+              0.790. <strong>Liu:</strong> AUC 0.914 (incluye CEA e imagen).
+            </div>
+          </div>
+          <button class="coll-btn" onclick="toggleColl(this)">
+            VI. Limitaciones <span>▸</span>
+          </button>
+          <div class="coll-body">
+            <div style="font-size: 13px; line-height: 1.7">
+              Variabilidad interobservador. No validado prospectivamente. No
+              incorpora ctDNA (aún no estándar). No cuantifica experiencia
+              cirujano/centro. Controversia PIS aislada y margen &lt;1mm
+              aislado. IA como herramienta futura.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end app -->
+
+    <!-- Sticky bar -->
+    <div class="sticky-bar" id="stickyBar">
+      <button
+        class="btn btn-p"
+        onclick="generateAll()"
+        style="font-size: 14px; padding: 10px 28px"
+      >
+        🚀 Generar Informe + Riesgo
+      </button>
+      <button class="btn btn-ghost" onclick="resetForm()">🗑 Limpiar</button>
+    </div>
+
+    <div class="toast" id="toast">✓ Copiado al portapapeles</div>
+
+    <script>
+      // ===== THEME =====
+      function toggleTheme() {
+        document.documentElement.dataset.theme =
+          document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      }
+
+      // ===== NAV =====
+      document.querySelectorAll(".nav-t").forEach((t) =>
+        t.addEventListener("click", () => {
+          document
+            .querySelectorAll(".nav-t")
+            .forEach((x) => x.classList.remove("on"));
+          document
+            .querySelectorAll(".pnl")
+            .forEach((x) => x.classList.remove("on"));
+          t.classList.add("on");
+          document.getElementById("p-" + t.dataset.p).classList.add("on");
+          document.getElementById("stickyBar").style.display =
+            t.dataset.p === "protocol" ? "flex" : "none";
+        }),
+      );
+      function toggleColl(b) {
+        const c = b.nextElementSibling;
+        c.classList.toggle("open");
+        b.querySelector("span:last-child").textContent = c.classList.contains(
+          "open",
+        )
+          ? "▾"
+          : "▸";
+      }
+      function toggleHelp(el) {
+        el.nextElementSibling.classList.toggle("open");
+      }
+
+      // ===== CCI =====
+      const cciList = [
+        { n: "Infarto miocardio", w: 1 },
+        { n: "Insuficiencia cardíaca", w: 1 },
+        { n: "Enf. vascular periférica", w: 1 },
+        { n: "Enf. cerebrovascular", w: 1 },
+        { n: "Demencia", w: 1 },
+        { n: "Enf. pulmonar crónica", w: 1 },
+        { n: "Enf. tejido conectivo", w: 1 },
+        { n: "Úlcera péptica", w: 1 },
+        { n: "Enf. hepática leve", w: 1 },
+        { n: "Diabetes sin complicación", w: 1 },
+        { n: "Hemiplejia/paraplejia", w: 2 },
+        { n: "Enf. renal mod/grave", w: 2 },
+        { n: "Diabetes con complicación", w: 2 },
+        { n: "Tumor no metastásico", w: 2 },
+        { n: "Enf. hepática mod/grave", w: 3 },
+        { n: "Tumor metastásico", w: 6 },
+        { n: "SIDA", w: 6 },
+      ];
+      const cG = document.getElementById("cciGrid");
+      cciList.forEach((c) => {
+        const l = document.createElement("label");
+        l.className = "cci-item";
+        l.innerHTML = `<input type="checkbox" data-w="${c.w}" class="ccb"><span>${c.n}</span><span class="cci-w">+${c.w}</span>`;
+        cG.appendChild(l);
+      });
+      document.querySelectorAll(".ccb").forEach((c) =>
+        c.addEventListener("change", () => {
+          let s = 0;
+          document
+            .querySelectorAll(".ccb:checked")
+            .forEach((x) => (s += +x.dataset.w));
+          document.getElementById("cciRes").textContent = s;
+          document.getElementById("f_cci").value = s;
+        }),
+      );
+
+      // ===== CONDITIONAL PIS =====
+      document
+        .getElementById("f_paris")
+        .addEventListener("change", function () {
+          const v = this.value,
+            isPed = v.includes("Ip") && !v.includes("Isp"),
+            isSes = v && !isPed;
+          document.getElementById("fi_hag").style.opacity = isPed ? 1 : 0.4;
+          document.getElementById("fi_hag").querySelector("select").disabled =
+            !isPed;
+          document.getElementById("fi_kik").style.opacity = isSes ? 1 : 0.4;
+          document.getElementById("fi_kik").querySelector("select").disabled =
+            !isSes;
+          if (!isPed) document.getElementById("f_hag").value = "";
+          if (!isSes) document.getElementById("f_kik").value = "";
+          updateChecklist();
+        });
+
+      // ===== DYNAMIC RISK COLORING =====
+      function applyRiskColor(sel) {
+        const fi = sel.closest(".fi");
+        fi.classList.remove("risk-high", "risk-med", "risk-warn");
+        const v = sel.value;
+        if (!v) return;
+        if (
+          v === "G3" ||
+          v === "G4" ||
+          v === "Presente" ||
+          v === "Bd3" ||
+          v.includes("R1") ||
+          v.includes("anillo") ||
+          v.includes("micropapilar") ||
+          v.includes("indiferenciado") ||
+          v === "PDC-G3"
+        )
+          fi.classList.add("risk-high");
+        else if (
+          v === "Bd2" ||
+          v === "PDC-G2" ||
+          v === "Nivel 4" ||
+          v === "SM2" ||
+          v === "SM3" ||
+          v.includes("mucinoso") ||
+          v.includes("≤1 mm") ||
+          v === "Indeterminada"
+        )
+          fi.classList.add("risk-med");
+      }
+
+      // ===== WARNINGS =====
+      function checkILV() {
+        document
+          .getElementById("ilv_warn")
+          .classList.toggle("hidden", gv("f_ilv") !== "Indeterminada");
+      }
+      function checkTB() {
+        document
+          .getElementById("tb_warn")
+          .classList.toggle("hidden", gv("f_tb") !== "No evaluado");
+      }
+
+      // ===== PIECEMEAL WARNINGS =====
+      function onPiecemealChange() {
+        const isPiecemeal = gv("f_restipo") === "Fragmentada (piecemeal)";
+        document.querySelectorAll("[data-pw]").forEach((el) => {
+          if (isPiecemeal) el.classList.add("show");
+          else el.classList.remove("show");
+        });
+        updateRadicalityBanner();
+      }
+
+      // ===== HELPERS =====
+      function gv(id) {
+        return document.getElementById(id)?.value || "";
+      }
+      function gvn(id) {
+        return parseFloat(document.getElementById(id)?.value) || 0;
+      }
+      function cv(v) {
+        return v ? v.split(" · ")[0].trim() : "";
+      }
+
+      // ===== WORKFLOW SUMMARY =====
+      function updateWorkflowSummary() {
+        const req = ["f_histo", "f_grado", "f_ilv", "f_tb", "f_ipn", "f_marg"];
+        const done = req.filter((id) => !!gv(id)).length;
+        const pct = Math.round((done / req.length) * 100);
+        document.getElementById("wfReq").textContent = `${done}/${req.length}`;
+        document.getElementById("wfPct").textContent = `${pct}%`;
+        document.getElementById("wfFill").style.width = `${pct}%`;
+
+        const state = document.getElementById("wfState");
+        if (pct === 100) {
+          state.textContent = "Listo para generar";
+          state.style.color = "var(--success)";
+        } else if (pct >= 50) {
+          state.textContent = "En progreso";
+          state.style.color = "var(--warning)";
+        } else {
+          state.textContent = "Pendiente";
+          state.style.color = "var(--text-secondary)";
+        }
+      }
+
+      // ===== REAL-TIME CHECKLIST (two-tier) =====
+      function updateChecklist() {
+        const g = gv("f_grado"),
+          ilv = gv("f_ilv"),
+          tb = gv("f_tb"),
+          ipn = gv("f_ipn"),
+          marg = gv("f_marg"),
+          pdc = gv("f_pdc");
+        const hag = gv("f_hag"),
+          kik = gv("f_kik"),
+          pis = +document.getElementById("f_pis").value;
+        const histo = gv("f_histo");
+
+        // Major criteria
+        setCk("ck_grado", !g ? null : g === "G1" || g === "G2");
+        setCk("ck_ilv", !ilv ? null : ilv === "No identificada");
+        setCk("ck_tb", !tb || tb === "No evaluado" ? null : tb === "Bd1");
+        setCk("ck_ipn", !ipn ? null : ipn === "No identificada");
+        setCk(
+          "ck_marg",
+          !marg ? null : marg === "Libre >1 mm" || marg === "Libre ≤1 mm",
+        );
+        let pisSafe = null;
+        if (hag) pisSafe = !hag.includes("Nivel 4");
+        else if (kik && kik !== "No evaluable") pisSafe = kik === "SM1";
+        else if (pis > 0) pisSafe = pis < 1000;
+        setCk("ck_pis", pisSafe);
+
+        // Complementary
+        setCk("ck_pdc", !pdc || pdc === "PDC-NE" ? null : pdc === "PDC-G1");
+        const isAdverse =
+          histo.includes("mucinoso") ||
+          histo.includes("anillo") ||
+          histo.includes("micropapilar") ||
+          histo.includes("indiferenciado");
+        setCk("ck_sub", !histo ? null : !isAdverse);
+
+        // Summary - only count major criteria
+        const majItems = document.querySelectorAll("#checklistMajor .ck-item");
+        let pass = 0,
+          fail = 0,
+          unk = 0;
+        majItems.forEach((i) => {
+          if (i.classList.contains("pass")) pass++;
+          else if (i.classList.contains("fail")) fail++;
+          else unk++;
+        });
+        const sum = document.getElementById("ck_summary");
+        if (unk === majItems.length) sum.innerHTML = "";
+        else if (fail === 0 && unk === 0)
+          sum.innerHTML =
+            '<span style="color:var(--success);">✓ Todos los criterios mayores de curación cumplidos.</span>';
+        else if (fail > 0)
+          sum.innerHTML = `<span style="color:var(--accent);">✗ ${fail} criterio(s) mayor(es) no cumplido(s). Evaluar necesidad de cirugía complementaria.</span>`;
+        else
+          sum.innerHTML = `<span style="color:var(--text-muted);">${pass} cumplido(s), ${unk} pendiente(s) de evaluar.</span>`;
+
+        // Radicality banner
+        updateRadicalityBanner();
+        // Missing data
+        updateMissingData();
+        // Workflow strip
+        updateWorkflowSummary();
+      }
+
+      function setCk(id, val) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove("pass", "fail", "unknown");
+        if (val === null) el.classList.add("unknown");
+        else if (val) el.classList.add("pass");
+        else el.classList.add("fail");
+        el.querySelector(".ck-icon").textContent =
+          val === null ? "○" : val ? "✓" : "✗";
+      }
+
+      // ===== RADICALITY BANNER =====
+      function updateRadicalityBanner() {
+        const marg = gv("f_marg"),
+          rest = gv("f_restipo");
+        const b = document.getElementById("radicalityBanner");
+        if (marg === "Afecto (R1)") {
+          b.innerHTML =
+            '<div style="font-weight:700;color:var(--accent);font-size:13px;">⛔ MARGEN AFECTO (R1) — Enfermedad residual probable</div><div style="font-size:12px;color:var(--text);margin-top:4px;">R1 confirmado: riesgo de enfermedad residual ~16–21%. Requiere valoración de cirugía de rescate o re-resección endoscópica.</div>';
+          b.classList.remove("hidden");
+        } else if (
+          rest === "Fragmentada (piecemeal)" &&
+          (marg === "No valorable (Rx)" || !marg)
+        ) {
+          b.innerHTML =
+            '<div style="font-weight:700;color:var(--accent);font-size:13px;">⚠ RESECCIÓN FRAGMENTADA + MARGEN NO VALORABLE (Rx)</div><div style="font-size:12px;color:var(--text);margin-top:4px;">Evaluación de radicalidad no fiable. La resección fragmentada compromete la evaluación de márgenes y PIS. El riesgo real puede ser mayor al estimado. Discusión en MDT imprescindible.</div>';
+          b.classList.remove("hidden");
+        } else if (marg === "No valorable (Rx)") {
+          b.innerHTML =
+            '<div style="font-weight:700;color:var(--warning);font-size:13px;">⚠ MARGEN NO VALORABLE (Rx)</div><div style="font-size:12px;color:var(--text);margin-top:4px;">Rx = incertidumbre de radicalidad. Causa frecuente: resección fragmentada, artefacto térmico, orientación deficiente.</div>';
+          b.classList.remove("hidden");
+          b.style.borderColor = "var(--warning)";
+          b.style.background = "var(--warning-bg)";
+        } else {
+          b.classList.add("hidden");
+          b.style.borderColor = "var(--accent)";
+          b.style.background = "var(--danger-bg)";
+        }
+      }
+
+      // ===== MISSING DATA PANEL =====
+      function updateMissingData() {
+        const critical = [],
+          recommended = [];
+        if (!gv("f_ilv") || gv("f_ilv") === "Indeterminada")
+          critical.push(
+            "ILV (" +
+              (!gv("f_ilv")
+                ? "no evaluada"
+                : "indeterminada — completar con IHQ D2-40/CD31") +
+              ")",
+          );
+        if (!gv("f_tb") || gv("f_tb") === "No evaluado")
+          critical.push("Tumor Budding (ITBCC)");
+        if (!gv("f_marg")) critical.push("Margen profundo");
+        if (!gv("f_pis") && !gv("f_hag") && !gv("f_kik"))
+          recommended.push("PIS medida en µm");
+        if (!gv("f_restipo"))
+          recommended.push("Tipo de resección (en bloque/fragmentada)");
+        if (!gv("f_loc")) recommended.push("Localización");
+        if (!gv("f_pdc") || gv("f_pdc") === "PDC-NE")
+          recommended.push("PDC (nidos pobremente diferenciados)");
+
+        const panel = document.getElementById("missingDataPanel");
+        if (critical.length === 0 && recommended.length === 0) {
+          panel.classList.add("hidden");
+          return;
+        }
+        panel.classList.remove("hidden");
+        document.getElementById("missingCritical").innerHTML = critical.length
+          ? "<strong>⛔ Críticos:</strong> " + critical.join(" · ")
+          : "";
+        document.getElementById("missingRecommended").innerHTML =
+          recommended.length
+            ? "<strong>ℹ Recomendables:</strong> " + recommended.join(" · ")
+            : "";
+      }
+
+      // ===== RESET =====
+      function resetForm() {
+        if (!confirm("¿Limpiar todos los campos?")) return;
+        document.querySelectorAll("select").forEach((s) => (s.value = ""));
+        document
+          .querySelectorAll('input[type="number"],input[type="text"],textarea')
+          .forEach((i) => {
+            i.value = "";
+          });
+        document.querySelectorAll(".ccb").forEach((c) => {
+          c.checked = false;
+        });
+        document
+          .querySelectorAll(".fi")
+          .forEach((f) =>
+            f.classList.remove(
+              "risk-high",
+              "risk-med",
+              "risk-warn",
+              "field-err",
+            ),
+          );
+        document.getElementById("f_cci").value = "0";
+        document.getElementById("cciRes").textContent = "0";
+        updateChecklist();
+        updateWorkflowSummary();
+      }
+
+      // ===== RISK CALCULATION ENGINE =====
+      function getRiskFactors() {
+        const f = [],
+          ob = [];
+        let mc = 0,
+          pisP = false;
+        const g = gv("f_grado"),
+          ilv = gv("f_ilv"),
+          tb = gv("f_tb"),
+          ipn = gv("f_ipn"),
+          marg = gv("f_marg"),
+          histo = gv("f_histo"),
+          pdc = gv("f_pdc");
+        const ilvIndet = ilv === "Indeterminada",
+          tbNE = tb === "No evaluado" || !tb;
+        let provisional = false;
+
+        if (g === "G3" || g === "G4") {
+          f.push("Grado alto (" + g + ")");
+          mc++;
+          ob.push({ n: "Grado alto", or: 5.6, mv: 2.14, s: "Bosch/Zwager" });
+        }
+        if (ilv === "Presente") {
+          f.push("ILV presente");
+          mc++;
+          ob.push({ n: "ILV", or: 4.81, mv: 3.91, s: "Bosch/Zwager" });
+        }
+        if (ilvIndet) f.push("ILV indeterminada (completar IHQ)");
+        if (tb === "Bd2" || tb === "Bd3") {
+          f.push("TB " + tb);
+          mc++;
+          ob.push({ n: "TB " + tb, or: 7.45, mv: 2.83, s: "Kaneko/Zwager" });
+        }
+        if (tbNE) {
+          f.push("TB no evaluado");
+          provisional = true;
+        }
+        if (ilvIndet) provisional = true;
+
+        // PDC — complementary modifier
+        if (pdc === "PDC-G2" || pdc === "PDC-G3") {
+          f.push("PDC alto (" + pdc.replace("PDC-", "") + ")");
+          ob.push({
+            n: "PDC " + pdc.replace("PDC-", ""),
+            or: "Indep.",
+            mv: "Mejor AIC",
+            s: "Ji 2022/Barresi/EpiT1",
+          });
+        }
+
+        const paris = gv("f_paris"),
+          isPed = paris.includes("Ip") && !paris.includes("Isp");
+        if (isPed && gv("f_hag")?.includes("Nivel 4")) pisP = true;
+        const kik = gv("f_kik");
+        if (kik === "SM2" || kik === "SM3") pisP = true;
+        if (gvn("f_pis") >= 1000) pisP = true;
+        if (pisP) {
+          f.push("PIS profunda");
+          mc++;
+          ob.push({
+            n: "PIS profunda",
+            or: 2.58,
+            mv: "1.73 (NS)",
+            s: "Zwager",
+            w: "⚠",
+          });
+        }
+
+        if (ipn === "Presente") {
+          f.push("IPN presente");
+          ob.push({ n: "IPN", or: "~5.0", mv: "N/D", s: "Varios" });
+        }
+        if (marg === "Afecto (R1)") {
+          f.push("Margen R1 — enfermedad residual");
+          ob.push({ n: "R1", or: "Muy alto", mv: "—", s: "Enf. residual" });
+        } else if (marg === "Libre ≤1 mm")
+          f.push("Margen ≤1mm (bajo riesgo si aislado)");
+        else if (marg === "No valorable (Rx)")
+          f.push("Margen Rx — radicalidad incierta");
+        if (
+          histo.includes("mucinoso") ||
+          histo.includes("anillo") ||
+          histo.includes("micropapilar")
+        ) {
+          f.push("Subtipo histológico adverso");
+          ob.push({ n: "Subtipo", or: "3-4", mv: "—", s: "Diversos" });
+        }
+        const rest = gv("f_restipo");
+        if (
+          rest === "Fragmentada (piecemeal)" &&
+          (marg === "No valorable (Rx)" || !marg)
+        )
+          f.push("Fragmentada + Rx — evaluación comprometida");
+
+        // === Calculate risk: base from Ha et al. ===
+        function calcRisk(majorCount, hasILV, pisProf) {
+          let r;
+          switch (majorCount) {
+            case 0:
+              r = 1.5;
+              break;
+            case 1:
+              r = 6;
+              break;
+            case 2:
+              r = 18.7;
+              break;
+            case 3:
+              r = 36.4;
+              break;
+            default:
+              r = 50;
+          }
+          // PIS profunda aislada
+          if (
+            majorCount === 1 &&
+            pisProf &&
+            !hasILV &&
+            !(g === "G3" || g === "G4") &&
+            !(tb === "Bd2" || tb === "Bd3")
+          )
+            r = 2.6;
+          if (marg === "Afecto (R1)") r = Math.max(r, 25);
+          if (ipn === "Presente") r = Math.min(r + 10, 60);
+          if (
+            histo.includes("mucinoso") ||
+            histo.includes("anillo") ||
+            histo.includes("micropapilar")
+          )
+            r = Math.min(r + 8, 55);
+          if (marg === "Libre ≤1 mm" && majorCount === 0 && ipn !== "Presente")
+            r = Math.max(r, 2.9);
+          if (pdc === "PDC-G2") r = Math.min(r + 5, 55);
+          if (pdc === "PDC-G3") r = Math.min(r + 8, 60);
+          return Math.min(r, 90);
+        }
+
+        const riskBase = calcRisk(mc, ilv === "Presente", pisP);
+
+        // Scenario: if ILV indeterminada, what if positive?
+        let scenarioILVpos = null;
+        if (ilvIndet) {
+          const mcIfILV = mc + 1;
+          scenarioILVpos = calcRisk(mcIfILV, true, pisP);
+        }
+
+        // Scenario: if TB not evaluated, what if Bd2/Bd3?
+        let scenarioTBhigh = null;
+        if (tbNE && tb !== "Bd1") {
+          const mcIfTB = mc + 1;
+          scenarioTBhigh = calcRisk(mcIfTB, ilv === "Presente", pisP);
+        }
+
+        // Category + range
+        function getCategory(r) {
+          if (r < 3)
+            return { cat: "BAJO", color: "var(--success)", range: "<3%" };
+          if (r < 8)
+            return {
+              cat: "INTERMEDIO-BAJO",
+              color: "var(--info)",
+              range: "3–8%",
+            };
+          if (r < 15)
+            return {
+              cat: "INTERMEDIO-ALTO",
+              color: "var(--warning)",
+              range: "8–15%",
+            };
+          return { cat: "ALTO", color: "var(--accent)", range: ">15%" };
+        }
+
+        const category = getCategory(riskBase);
+
+        return {
+          factors: f,
+          majorCount: mc,
+          riskPct: riskBase,
+          category,
+          orBreakdown: ob,
+          pisProfunda: pisP,
+          provisional,
+          ilvIndet,
+          tbNE,
+          scenarioILVpos,
+          scenarioTBhigh,
+        };
+      }
+
+      function getSurgRisk() {
+        const edad = gvn("f_edad"),
+          asa = +gv("f_asa") || 0,
+          cci = gvn("f_cci"),
+          loc = gv("f_loc");
+        if (!edad && !asa) return null;
+        let mE;
+        if (!edad) mE = { n: 1, x: 3 };
+        else if (edad < 65) mE = { n: 2, x: 4 };
+        else if (edad < 75) mE = { n: 5, x: 7 };
+        else if (edad < 85) mE = { n: 9, x: 12 };
+        else if (edad < 95) mE = { n: 12, x: 16 };
+        else mE = { n: 30, x: 40 };
+        let mA, bA;
+        switch (asa) {
+          case 1:
+            mA = { n: 0.5, x: 2 };
+            bA = { n: 8, x: 11 };
+            break;
+          case 2:
+            mA = { n: 2, x: 5 };
+            bA = { n: 10, x: 12 };
+            break;
+          case 3:
+            mA = { n: 8, x: 14 };
+            bA = { n: 18, x: 25 };
+            break;
+          case 4:
+          case 5:
+            mA = { n: 25, x: 35 };
+            bA = { n: 30, x: 45 };
+            break;
+          default:
+            mA = { n: 1, x: 3 };
+            bA = { n: 10, x: 15 };
+        }
+        const mort = { n: Math.max(mE.n, mA.n), x: Math.max(mE.x, mA.x) };
+        let morb = { n: bA.n, x: bA.x };
+        if (cci >= 6) {
+          mort.n = Math.max(mort.n, 3.5);
+          morb.n = Math.max(morb.n, 15);
+        }
+        if (loc === "Recto" || loc === "Unión rectosigmoidea") {
+          morb.n += 3;
+          morb.x += 5;
+        }
+        return { mort, morb };
+      }
+
+      // ===== GAUGE =====
+      function drawGauge(pct, color) {
+        const c = document.getElementById("gaugeCanvas"),
+          ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, 220, 130);
+        const cx = 110,
+          cy = 115,
+          r = 90,
+          startA = Math.PI,
+          endA = 2 * Math.PI;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, startA, endA);
+        ctx.lineWidth = 18;
+        ctx.strokeStyle =
+          getComputedStyle(document.documentElement)
+            .getPropertyValue("--surface-alt")
+            .trim() || "#e8ecf0";
+        ctx.lineCap = "round";
+        ctx.stroke();
+        const angle = startA + (endA - startA) * Math.min(pct / 50, 1);
+        const grad = ctx.createLinearGradient(20, cy, 200, cy);
+        grad.addColorStop(0, "#27ae60");
+        grad.addColorStop(0.3, "#f39c12");
+        grad.addColorStop(0.7, "#e74c3c");
+        grad.addColorStop(1, "#c0392b");
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, startA, angle);
+        ctx.lineWidth = 18;
+        ctx.strokeStyle = grad;
+        ctx.lineCap = "round";
+        ctx.stroke();
+        const gv_el = document.getElementById("gaugeVal");
+        gv_el.textContent = pct.toFixed(1) + "%";
+        gv_el.style.color = color;
+      }
+
+      // ===== GENERATE ALL =====
+      function generateAll() {
+        const req = ["f_histo", "f_grado", "f_ilv", "f_tb", "f_ipn", "f_marg"];
+        let ok = true;
+        document
+          .querySelectorAll(".fi")
+          .forEach((f) => f.classList.remove("field-err"));
+        for (const id of req) {
+          if (!gv(id)) {
+            document
+              .getElementById(id)
+              .closest(".fi")
+              .classList.add("field-err");
+            ok = false;
+          }
+        }
+        if (!ok) {
+          document.querySelector(".field-err select")?.focus();
+          updateWorkflowSummary();
+          return;
+        }
+        generateReport();
+        calculateRisk();
+        document
+          .querySelectorAll(".nav-t")
+          .forEach((x) => x.classList.remove("on"));
+        document
+          .querySelectorAll(".pnl")
+          .forEach((x) => x.classList.remove("on"));
+        document.querySelector('[data-p="report"]').classList.add("on");
+        document.getElementById("p-report").classList.add("on");
+        document.getElementById("stickyBar").style.display = "none";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.getElementById("wfState").textContent = "Generado";
+        document.getElementById("wfState").style.color = "var(--success)";
+      }
+
+      // ===== CALCULATE & DISPLAY RISK =====
+      let chartInst = null;
+      function calculateRisk() {
+        const rf = getRiskFactors(),
+          sr = getSurgRisk();
+
+        // Completeness banner
+        const compEl = document.getElementById("rskCompleteness");
+        if (rf.provisional) {
+          let msg =
+            '<div style="font-weight:700;color:var(--warning);font-size:13px;">⚠ Resultado provisional — datos incompletos</div><div style="font-size:12px;margin-top:4px;">';
+          if (rf.ilvIndet) msg += "ILV indeterminada: se muestran escenarios. ";
+          if (rf.tbNE)
+            msg += "TB no evaluado: riesgo puede estar infravalorado. ";
+          msg += "Completar estos datos para una estimación definitiva.</div>";
+          compEl.innerHTML = msg;
+          compEl.classList.remove("hidden");
+        } else compEl.classList.add("hidden");
+
+        // Factors
+        const fd = document.getElementById("rskFactors");
+        if (rf.factors.length === 0)
+          fd.innerHTML =
+            '<div style="padding:10px;background:var(--success-bg);border-radius:6px;color:var(--success);font-weight:600;">✓ Sin factores adversos. Criterios mayores de curación cumplidos.</div>';
+        else {
+          let h = '<div style="display:flex;flex-wrap:wrap;gap:5px;">';
+          rf.factors.forEach((f) => {
+            const hi =
+              f.includes("R1") ||
+              f.includes("ILV pres") ||
+              f.includes("G3") ||
+              f.includes("G4") ||
+              f.includes("Bd3") ||
+              f.includes("IPN");
+            h += `<span style="display:inline-block;padding:3px 9px;border-radius:4px;font-size:11.5px;font-weight:500;background:${hi ? "var(--danger-bg)" : "var(--warning-bg)"};color:${hi ? "var(--danger)" : "#7d6608"};border:1px solid ${hi ? "rgba(231,76,60,.2)" : "rgba(243,156,18,.2)"};">${f}</span>`;
+          });
+          h += `</div><div style="margin-top:6px;font-size:11.5px;color:var(--text-secondary);">Factores principales (Ha et al.): <strong>${rf.majorCount}</strong>/4 (ILV, Grado, TB, PIS)</div>`;
+          // Piecemeal caveat in risk
+          if (gv("f_restipo") === "Fragmentada (piecemeal)")
+            h +=
+              '<div style="margin-top:8px;padding:8px 12px;border-radius:6px;background:var(--warning-bg);border:1px solid rgba(230,126,34,.2);font-size:12px;color:#7d5a08;"><strong>⚠ Resección fragmentada:</strong> los parámetros reportados como "no identificado" (ILV, TB, PDC, IPN) podrían infraestimar el riesgo real. La estimación debe interpretarse como un <strong>mínimo</strong>, no como un valor definitivo.</div>';
+          fd.innerHTML = h;
+        }
+
+        // Gauge + category
+        drawGauge(rf.riskPct, rf.category.color);
+        document.getElementById("gaugeSub").textContent = rf.provisional
+          ? "Estimación provisional"
+          : gv("f_restipo") === "Fragmentada (piecemeal)"
+            ? "Estimación mínima (piecemeal)"
+            : "Estimación orientativa";
+        document.getElementById("rskCategory").innerHTML =
+          `<span style="display:inline-block;padding:4px 14px;border-radius:6px;font-weight:700;font-size:14px;color:#fff;background:${rf.category.color};">${rf.category.cat}</span>`;
+        document.getElementById("rskRange").textContent =
+          `Rango de referencia: ${rf.category.range} (modelo heurístico Ha et al. + moduladores)`;
+
+        // Scenarios
+        const scEl = document.getElementById("rskScenarios");
+        if (rf.ilvIndet || rf.tbNE) {
+          let sh =
+            '<div style="font-weight:600;margin-bottom:6px;">Escenarios según datos pendientes:</div>';
+          sh += `<div>▸ Estimación actual (${rf.ilvIndet ? "sin contar ILV" : ""}${rf.ilvIndet && rf.tbNE ? " / " : ""}${rf.tbNE ? "sin TB" : ""}): <strong>${rf.riskPct.toFixed(1)}%</strong></div>`;
+          if (rf.scenarioILVpos !== null)
+            sh += `<div>▸ Si ILV finalmente positiva: <strong style="color:var(--accent);">${rf.scenarioILVpos.toFixed(1)}%</strong></div>`;
+          if (rf.scenarioTBhigh !== null)
+            sh += `<div>▸ Si TB resultara Bd2/Bd3: <strong style="color:var(--accent);">${rf.scenarioTBhigh.toFixed(1)}%</strong></div>`;
+          sh +=
+            '<div style="margin-top:6px;font-style:italic;color:var(--text-muted);">Completar IHQ/TB para resolver la incertidumbre.</div>';
+          scEl.innerHTML = sh;
+          scEl.classList.remove("hidden");
+        } else scEl.classList.add("hidden");
+
+        // Detail
+        let det = "";
+        if (rf.pisProfunda && rf.majorCount === 1 && rf.riskPct <= 3)
+          det =
+            "⚠ PIS profunda aislada: riesgo 2.6% (Zwager 2022). No independiente en multivariante.";
+        document.getElementById("rskMlnDetail").textContent = det;
+
+        // OR breakdown
+        if (rf.orBreakdown.length > 0) {
+          let h = "<strong>OR aplicados:</strong><br>";
+          rf.orBreakdown.forEach((o) => {
+            h += `${o.w || ""}${o.n}: univ.=${o.or}, multiv.=${o.mv} <span style="color:var(--text-muted);">(${o.s})</span><br>`;
+          });
+          document.getElementById("rskOrBreak").innerHTML = h;
+        } else document.getElementById("rskOrBreak").innerHTML = "";
+
+        // Surgical risk
+        const hasSR = sr !== null;
+        let mortA = 0,
+          morbA = 0;
+        if (hasSR) {
+          mortA = (sr.mort.n + sr.mort.x) / 2;
+          morbA = (sr.morb.n + sr.morb.x) / 2;
+          document.getElementById("resMort").textContent =
+            `${sr.mort.n.toFixed(1)}–${sr.mort.x.toFixed(1)}%`;
+          document.getElementById("resMorb").textContent =
+            `${sr.morb.n.toFixed(0)}–${sr.morb.x.toFixed(0)}%`;
+          document.getElementById("mMort").style.width =
+            Math.min(mortA, 100) + "%";
+          document.getElementById("mMorb").style.width =
+            Math.min(morbA, 100) + "%";
+          const isRect =
+            gv("f_loc") === "Recto" || gv("f_loc") === "Unión rectosigmoidea";
+          document
+            .getElementById("rskRectalWarn")
+            .classList.toggle("hidden", !isRect);
+        } else {
+          document.getElementById("resMort").textContent = "N/D";
+          document.getElementById("resMorb").textContent = "N/D";
+          document.getElementById("mMort").style.width = "0%";
+          document.getElementById("mMorb").style.width = "0%";
+          document.getElementById("rskRectalWarn").classList.add("hidden");
+        }
+
+        // === RECOMMENDATION: 4 categories ===
+        const rd = document.getElementById("rskRec");
+        const isR1 = gv("f_marg") === "Afecto (R1)";
+        let rH = "";
+
+        if (rf.provisional && !isR1) {
+          // Not assessable
+          rH = `<div class="res-card rec" style="border-color:var(--warning);background:var(--warning-bg);"><div class="res-lbl" style="color:var(--warning);">RIESGO NO VALORABLE DEFINITIVAMENTE</div><div style="font-size:13px;margin-top:6px;">Faltan datos críticos (${rf.ilvIndet ? "ILV indeterminada" : ""}${rf.ilvIndet && rf.tbNE ? ", " : ""}${rf.tbNE ? "TB no evaluado" : ""}). La estimación actual es provisional. Completar estos datos antes de tomar decisiones terapéuticas. Los escenarios muestran el rango de riesgo posible.</div></div>`;
+        } else if (isR1) {
+          rH = `<div class="res-card surg"><div class="res-lbl" style="color:var(--danger);">NO CURACIÓN ENDOSCÓPICA — MARGEN AFECTO (R1)</div><div style="font-size:13px;margin-top:6px;">Enfermedad residual probable (~16–21%). Opciones: re-resección endoscópica (si técnicamente viable y lesión accesible) o cirugía oncológica con linfadenectomía. Discusión obligatoria en comité multidisciplinar.</div></div>`;
+        } else if (rf.riskPct < 3 && rf.category.cat === "BAJO") {
+          rH = `<div class="res-card surv"><div class="res-lbl" style="color:var(--success);">CURACIÓN ENDOSCÓPICA PROBABLE</div><div style="font-size:13px;margin-top:6px;">Riesgo de MLN bajo (<3%). Si la resección fue en bloque y R0, puede considerarse curativa. Seguimiento endoscópico según guías (colonoscopia 3–6 meses, luego según hallazgos).${hasSR ? "" : " Introduzca datos del paciente para evaluación completa."}</div></div>`;
+        } else if (!hasSR) {
+          rH = `<div class="res-card rec"><div class="res-lbl" style="color:var(--primary);">RIESGO ${rf.category.cat} (rango ${rf.category.range})</div><div style="font-size:13px;margin-top:6px;">Para una orientación terapéutica completa, introduzca edad y ASA del paciente. Esto permitirá comparar el riesgo oncológico con el riesgo quirúrgico.</div></div>`;
+        } else if (rf.riskPct >= 15 && mortA < 8) {
+          rH = `<div class="res-card surg"><div class="res-lbl" style="color:var(--danger);">NO CURACIÓN ENDOSCÓPICA PROBABLE — CONSIDERAR CIRUGÍA</div><div style="font-size:13px;margin-top:6px;">Riesgo de MLN significativo (${rf.category.cat}, rango ${rf.category.range}) con riesgo quirúrgico aceptable. Se sugiere colectomía segmentaria con linfadenectomía. Confirmar en comité multidisciplinar.</div></div>`;
+        } else if (rf.riskPct < 8 && mortA > 5) {
+          rH = `<div class="res-card rec" style="border-color:#2e86c1;background:var(--info-bg);"><div class="res-lbl" style="color:#2e86c1;">CASO GRIS — VALORAR VIGILANCIA</div><div style="font-size:13px;margin-top:6px;">Riesgo oncológico intermedio-bajo pero riesgo quirúrgico significativo. La vigilancia puede ser viable. Discusión en comité multidisciplinar esencial. Considerar preferencias del paciente.</div></div>`;
+        } else {
+          rH = `<div class="res-card rec"><div class="res-lbl" style="color:var(--primary);">CASO GRIS — DECISIÓN INDIVIDUALIZADA EN MDT</div><div style="font-size:13px;margin-top:6px;">Riesgo oncológico (${rf.category.cat}, rango ${rf.category.range}) y quirúrgico (mort. ${hasSR ? sr.mort.n.toFixed(1) + "–" + sr.mort.x.toFixed(1) + "%" : "N/D"}) de magnitud comparable. Requiere discusión en comité multidisciplinar (gastroenterología, cirugía, AP, oncología) y decisión compartida con el paciente.</div></div>`;
+        }
+
+        if (hasSR && !rf.provisional)
+          rH += `<div style="margin-top:10px;font-size:12px;color:var(--text-secondary);"><strong>Cómo leer estos datos:</strong> un riesgo de MLN ${rf.category.cat.toLowerCase()} (rango ${rf.category.range}) significa que, en pacientes similares, la probabilidad de MLN se sitúa en ese intervalo. La mortalidad quirúrgica del ${sr.mort.n.toFixed(1)}–${sr.mort.x.toFixed(1)}% es el riesgo de fallecimiento en los 30 días postoperatorios.</div>`;
+        // Piecemeal caveat in recommendation
+        if (gv("f_restipo") === "Fragmentada (piecemeal)")
+          rH +=
+            '<div style="margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--warning-bg);border:1px solid rgba(230,126,34,.25);font-size:12.5px;color:#7d5a08;"><strong>⚠ Resección fragmentada:</strong> esta estimación representa un <strong>riesgo mínimo</strong>. Los parámetros histológicos evaluados en fragmentos pueden infraestimar el riesgo real (márgenes no valorables, PIS posiblemente mayor, TB/PDC/ILV posiblemente infradetectados). La decisión terapéutica en piecemeal debe ser especialmente conservadora y discutida en MDT.</div>';
+
+        rd.innerHTML = rH;
+
+        // Chart
+        const ctx = document.getElementById("riskChart").getContext("2d");
+        if (chartInst) chartInst.destroy();
+        const cL = hasSR
+          ? [
+              "Riesgo MLN\n(orientativo)",
+              "Mort. periop.\n(30 días)",
+              "Morb. grave\n(CD ≥III)",
+            ]
+          : ["Riesgo MLN\n(orientativo)"];
+        const cD = hasSR ? [rf.riskPct, mortA, morbA] : [rf.riskPct];
+        const cB = hasSR
+          ? [
+              "rgba(243,156,18,.75)",
+              "rgba(231,76,60,.75)",
+              "rgba(230,126,34,.75)",
+            ]
+          : ["rgba(243,156,18,.75)"];
+        const cBo = hasSR ? ["#f39c12", "#e74c3c", "#e67e22"] : ["#f39c12"];
+        chartInst = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: cL,
+            datasets: [
+              {
+                label: "%",
+                data: cD,
+                backgroundColor: cB,
+                borderColor: cBo,
+                borderWidth: 2,
+                borderRadius: 6,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: { label: (c) => c.parsed.y.toFixed(1) + "%" },
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: Math.max(
+                  50,
+                  rf.riskPct + 10,
+                  (hasSR ? mortA : 0) + 10,
+                  (hasSR ? morbA : 0) + 10,
+                ),
+                title: { display: true, text: "%" },
+                grid: { color: "rgba(128,128,128,.15)" },
+              },
+              x: { grid: { display: false } },
+            },
+          },
+        });
+
+        document.getElementById("rskEmpty").classList.add("hidden");
+        document.getElementById("rskBody").classList.remove("hidden");
+      }
+
+      // ===== REPORT =====
+      function generateReport() {
+        const fmt = document.getElementById("rptFormat")?.value || "sinoptico";
+        const isCorto = fmt === "corto";
+        const lines = [],
+          a = (t) => lines.push(t);
+        const sep = fmt === "sinoptico" || isCorto ? ": " : ": ";
+        const sec = (t) =>
+          fmt === "sinoptico"
+            ? `── ${t} ${"─".repeat(Math.max(0, 38 - t.length))}`
+            : t;
+
+        if (isCorto) {
+          a("ADENOCARCINOMA pT1 — RESUMEN ESENCIAL");
+          a("═══════════════════════════════════════");
+        } else if (fmt === "sinoptico") {
+          a("ADENOCARCINOMA pT1 SOBRE PÓLIPO COLORRECTAL");
+          a("Protocolo sinóptico (CAP) — Polipectomía endoscópica");
+          a("═══════════════════════════════════════");
+        } else {
+          a("INFORME ANATOMOPATOLÓGICO");
+          a("Adenocarcinoma pT1 sobre pólipo colorrectal");
+          a("────────────────────────────────────────");
+        }
+
+        if (gv("f_nhc")) a(`NHC${sep}${gv("f_nhc")}`);
+
+        // Patient (if checked)
+        if (document.getElementById("chk_pac").checked) {
+          let p = [];
+          if (gv("f_edad")) p.push(`Edad${sep}${gv("f_edad")} años`);
+          if (gv("f_sexo")) p.push(`Sexo${sep}${gv("f_sexo")}`);
+          if (gv("f_asa")) p.push(`ASA${sep}${gv("f_asa")}`);
+          if (gvn("f_cci") > 0) p.push(`CCI${sep}${gv("f_cci")}`);
+          if (p.length) {
+            a("");
+            a(sec("DATOS DEL PACIENTE"));
+            p.forEach((l) => a(l));
+          }
+        }
+
+        // Endoscopy (if checked)
+        if (document.getElementById("chk_endo").checked) {
+          let e = [];
+          if (gv("f_loc")) e.push(`Localización${sep}${cv(gv("f_loc"))}`);
+          if (gv("f_paris")) e.push(`París${sep}${cv(gv("f_paris"))}`);
+          if (gv("f_tam_e"))
+            e.push(`Tamaño endoscópico${sep}${gv("f_tam_e")} mm`);
+          if (gv("f_tec")) e.push(`Técnica${sep}${cv(gv("f_tec"))}`);
+          if (gv("f_restipo"))
+            e.push(`Tipo resección${sep}${cv(gv("f_restipo"))}`);
+          if (e.length) {
+            a("");
+            a(sec("DATOS DEL PROCEDIMIENTO"));
+            e.forEach((l) => a(l));
+          }
+        }
+
+        if (!isCorto) {
+          let ad = [];
+          if (gv("f_adtipo"))
+            ad.push(`Tipo adenoma precursor${sep}${cv(gv("f_adtipo"))}`);
+          if (gv("f_tam_h"))
+            ad.push(`Tamaño total pólipo/adenoma${sep}${gv("f_tam_h")} mm`);
+          if (ad.length) {
+            a("");
+            a(sec("PÓLIPO / ADENOMA"));
+            ad.forEach((l) => a(l));
+          }
+        }
+
+        // Carcinoma (always)
+        a("");
+        a(sec(isCorto ? "CARCINOMA" : "CARCINOMA INVASOR"));
+        a(
+          `Subtipo histológico del componente invasor${sep}${cv(gv("f_histo"))}`,
+        );
+        a(`Grado de diferenciación${sep}${cv(gv("f_grado"))}`);
+        if (gv("f_tam_ca"))
+          a(`Tamaño del carcinoma invasor${sep}${gv("f_tam_ca")} mm`);
+
+        // ILV/IPN
+        a("");
+        a(sec("INVASIÓN LINFOVASCULAR / PERINEURAL"));
+        a(`Invasión linfovascular (ILV)${sep}${cv(gv("f_ilv"))}`);
+        if (!isCorto) {
+          if (gv("f_invl"))
+            a(`  Invasión linfática (D2-40)${sep}${cv(gv("f_invl"))}`);
+          if (gv("f_invv"))
+            a(`  Invasión venosa (elástica/CD31)${sep}${cv(gv("f_invv"))}`);
+        }
+        a(`Invasión perineural${sep}${cv(gv("f_ipn"))}`);
+
+        // TB + PDC
+        a("");
+        a(sec("TUMOR BUDDING / PDC"));
+        a(`Tumor budding (ITBCC)${sep}${cv(gv("f_tb"))}`);
+        if (!isCorto && gv("f_tbc"))
+          a(`Nº buds hotspot (0.785 mm²)${sep}${gv("f_tbc")}`);
+        if (gv("f_pdc") && gv("f_pdc") !== "PDC-NE")
+          a(
+            `PDC (clusters pobremente diferenciados)${sep}${cv(gv("f_pdc")).replace("PDC-", "")}`,
+          );
+
+        // PIS
+        let piL = [];
+        if (gv("f_hag")) piL.push(`Nivel de Haggitt${sep}${cv(gv("f_hag"))}`);
+        if (gv("f_kik")) piL.push(`Nivel de Kikuchi${sep}${cv(gv("f_kik"))}`);
+        if (gv("f_pis"))
+          piL.push(
+            `Profundidad de invasión submucosa medida${sep}${gv("f_pis")} µm`,
+          );
+        if (piL.length) {
+          a("");
+          a(sec("PROFUNDIDAD INVASIÓN SUBMUCOSA"));
+          piL.forEach((l) => a(l));
+        }
+
+        // Margins
+        a("");
+        a(sec("MÁRGENES DE RESECCIÓN"));
+        a(`Margen profundo (vertical)${sep}${cv(gv("f_marg"))}`);
+        if (gv("f_margd")) a(`Distancia al margen${sep}${gv("f_margd")} mm`);
+        if (!isCorto && gv("f_margl"))
+          a(`Margen lateral${sep}${cv(gv("f_margl"))}`);
+
+        // Staging
+        a("");
+        a(sec("ESTADIFICACIÓN (AJCC 8ª Ed.)"));
+        a(`pT${sep}pT1 (invasión submucosa)`);
+        a(`pN${sep}pNx (no evaluados — polipectomía)`);
+
+        if (!isCorto) {
+          let co = [];
+          if (gv("f_mmr")) co.push(`Estado MMR${sep}${cv(gv("f_mmr"))}`);
+          if (gv("f_mm")) co.push(`Muscularis mucosae${sep}${cv(gv("f_mm"))}`);
+          if (co.length) {
+            a("");
+            a(sec("DATOS COMPLEMENTARIOS"));
+            co.forEach((l) => a(l));
+          }
+        }
+
+        if (gv("f_concl")) {
+          a("");
+          a(sec("CONCLUSIÓN DIAGNÓSTICA"));
+          a(gv("f_concl"));
+        }
+
+        // Risk
+        if (document.getElementById("chk_riesgo").checked) {
+          const rf = getRiskFactors();
+          a("");
+          a(sec("EVALUACIÓN DE RIESGO (ORIENTATIVA)"));
+          a("Modelo heurístico no validado prospectivamente.");
+          if (rf.factors.length === 0) {
+            a("Factores adversos MLN: Ninguno identificado");
+            a(`Categoría de riesgo: BAJO (<3%)`);
+            a("→ Criterios mayores de curación endoscópica cumplidos.");
+          } else {
+            a(`Factores adversos: ${rf.factors.join("; ")}`);
+            a(`Factores principales (Ha et al.): ${rf.majorCount}/4`);
+            a(
+              `Categoría de riesgo: ${rf.category.cat} (rango ${rf.category.range})`,
+            );
+            if (rf.provisional)
+              a(
+                "⚠ RESULTADO PROVISIONAL — datos incompletos (ILV indeterminada y/o TB no evaluado).",
+              );
+            if (rf.scenarioILVpos !== null)
+              a(
+                `  Escenario si ILV positiva: ${rf.scenarioILVpos.toFixed(1)}%`,
+              );
+            if (rf.scenarioTBhigh !== null)
+              a(`  Escenario si TB alto: ${rf.scenarioTBhigh.toFixed(1)}%`);
+          }
+        }
+
+        // Piecemeal caveat
+        if (gv("f_restipo") === "Fragmentada (piecemeal)") {
+          a("");
+          a(sec("NOTA SOBRE RESECCIÓN FRAGMENTADA"));
+          a(
+            "Resección fragmentada (piecemeal): la evaluación de márgenes (generalmente Rx),",
+          );
+          a(
+            "profundidad de invasión submucosa, tumor budding, PDC e invasión linfovascular",
+          );
+          a(
+            "puede estar limitada por la fragmentación del espécimen. Los resultados reportados",
+          );
+          a(
+            'como "no identificado/ausente" en estos parámetros deben interpretarse con cautela,',
+          );
+          a(
+            "ya que podrían infraestimar el riesgo real. Valorar en comité multidisciplinar.",
+          );
+        }
+
+        a("");
+        a("═══════════════════════════════════════");
+        a("Informe generado con herramienta de apoyo (modelo heurístico).");
+        a("Revisar y validar por el patólogo responsable.");
+        a(`Fecha: ${new Date().toLocaleDateString("es-ES")}`);
+
+        document.getElementById("rptText").textContent = lines.join("\n");
+        document.getElementById("rptEmpty").classList.add("hidden");
+        document.getElementById("rptBody").classList.remove("hidden");
+      }
+
+      // ===== COPY =====
+      function copyReport() {
+        const t = document.getElementById("rptText").textContent;
+        navigator.clipboard
+          .writeText(t)
+          .then(() => showToast())
+          .catch(() => {
+            const a = document.createElement("textarea");
+            a.value = t;
+            document.body.appendChild(a);
+            a.select();
+            document.execCommand("copy");
+            document.body.removeChild(a);
+            showToast();
+          });
+      }
+      function showToast() {
+        const t = document.getElementById("toast");
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2500);
+      }
+
+      // ===== INIT =====
+      document
+        .querySelectorAll("select,input,textarea")
+        .forEach((el) => el.addEventListener("input", updateWorkflowSummary));
+      updateChecklist();
+      updateWorkflowSummary();
+    </script>
+  </body>
+</html>
